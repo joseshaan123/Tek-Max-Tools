@@ -1,0 +1,928 @@
+<h2 style="font-family:; text-align: center; color: #714B67; font-size: 45px; font-weight: 500; margin-bottom: 12px; letter-spacing: 0.5px;">Explore the Real Estate App</h2>
+<div style="max-width: 970px; margin: 0 auto 20px auto; font-family: ; font-size: 14px; color: #495057; line-height: 1.6; text-align: left;">
+    <p style="margin: 0 0 8px 0;"><strong style="color: #212529;">How to Test It</strong><br>Use the profile switcher at the top to see Odoo’s security in action:</p>
+    <ul style="margin: 0; padding-left: 20px;">
+        <li style="margin-bottom: 6px;"><strong style="color: #212529;">Real Estate Agent View (Restricted):</strong> The property list automatically filters using row-level rules to show only assigned or unassigned listings, and the delete action is locked out because standard agents lack deletion rights.</li>
+        <li style="margin-bottom: 0;"><strong style="color: #212529;">Real Estate Manager View (Full Access):</strong> Managers bypass these restriction filters to view every property in the company pipeline and retain full administrative control, including the ability to delete records.</li>
+    </ul>
+</div>
+<div style="text-align: left; margin-bottom: 15px;">
+    <button id="tryItBtn" style="background-color: #714B67; color: #ffffff; border: 1px solid #714B67; padding: 8px 16px; border-radius: 4px; font-weight: 500; font-size: 14px; cursor: pointer; transition: all 0.2s ease;">Try It Yourself</button>
+</div>
+
+<div class="preview-wrapper" id="previewWrapper">
+    <!-- Compact Notch Device Selector (Interactive Custom Switcher) -->
+    <div class="device-selector">
+        <button class="device-btn" id="btnLaptop" onclick="setDevice('laptop', true)" title="Desktop / Laptop View">
+            <svg viewBox="0 0 24 24"><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 5c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2H0c0 1.1.9 2 2 2h20c1.1 0 2-.9 2-2h-4zM4 5h16v11H4V5z"/></svg>
+        </button>
+        <button class="device-btn" id="btnTab" onclick="setDevice('tab', true)" title="Tablet View">
+            <svg viewBox="0 0 24 24"><path d="M19 2H5c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 18H6V4h12v16z"/></svg>
+        </button>
+        <button class="device-btn active" id="btnPhone" onclick="setDevice('phone', true)" title="Mobile View">
+            <svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+        </button>
+    </div>
+
+    <div class="app-container" id="appContainer">
+        <!-- Top Bar -->
+        <div class="navbar">
+            <div class="navbar-left">
+                <span><strong>Real Estate</strong></span>
+                <a href="#">Advertisements</a>
+                <a href="#">Settings</a>
+            </div>
+            <div class="navbar-right" style="position: relative;">
+                <div class="user-profile" id="userProfileBtn" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                    <span class="user-name" id="currentUserName" style="color: white; font-size: 13px;">Mitchell Admin</span>
+                    <div class="user-avatar" id="currentUserAvatar" title="User Profile" style="width: 22px; height: 22px; border-radius: 50%; background-color: #714B67; display: flex; align-items: center; justify-content: center; color: #ffffff; font-weight: bold; font-size: 11px; border: 1px solid rgba(255,255,255,0.4);">M</div>
+                </div>
+
+                <!-- Dropdown Menu for Profile Switching -->
+                <div id="profileDropdown" style="display: none; position: absolute; right: 0; top: 32px; background: white; color: #212529; border: 1px solid #dee2e6; border-radius: 4px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); width: 180px; z-index: 1000; overflow: hidden;">
+                    <div class="profile-switch-option" data-profile="admin" style="padding: 10px 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; border-bottom: 1px solid #f1f3f5;">
+                        <div style="width: 24px; height: 24px; border-radius: 50%; background-color: #714B67; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 11px;">M</div>
+                        <div>
+                            <div style="font-weight: 600; font-size: 12px;">Mitchell Admin</div>
+                            <div style="font-size: 10px; color: #6c757d;">Manager</div>
+                        </div>
+                    </div>
+                    <div class="profile-switch-option" data-profile="agent" style="padding: 10px 14px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                        <div style="width: 24px; height: 24px; border-radius: 50%; background-color: #008784; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 11px;">T</div>
+                        <div>
+                            <div style="font-weight: 600; font-size: 12px;">Test Agent</div>
+                            <div style="font-size: 10px; color: #6c757d;">Agent</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="control-panel">
+            <div class="control-panel-left">
+                <button class="btn-primary" onclick="createNewRecord()">New</button>
+                <div class="breadcrumb-area" id="defaultTitle">
+                    <span style="font-size: 18px; font-weight: 500;" id="breadcrumbTitle">Properties</span>
+                </div>
+            </div>
+
+            <!-- Middle Position: Search Bar or Selection Toolbar -->
+            <div class="control-panel-middle" style="display: flex; align-items: center;">
+                <input type="text" class="search-bar" id="searchInput" placeholder="Search..." oninput="filterContent()">
+                
+                <div class="selection-toolbar" id="selectionToolbar" style="display: none; align-items: center; gap: 8px;">
+                    <div class="selection-badge" style="background-color: #714B67; color: white; padding: 4px 10px; border-radius: 4px; font-size: 13px; display: flex; align-items: center; gap: 6px; font-weight: 500;">
+                        <span id="selectedCount">1</span> selected 
+                        <button class="clear-selection-btn" id="clearSelection" title="Unselect all" style="background: none; border: none; color: white; cursor: pointer; font-size: 14px; font-weight: bold; padding: 0 2px;">×</button>
+                    </div>
+                    <button class="toolbar-btn" id="printBtn" style="background-color: #ffffff; border: 1px solid #ced4da; color: #495057; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 13px; display: flex; align-items: center; gap: 6px;">
+                        🖨️ Print
+                    </button>
+                    <div class="dropdown-container" style="position: relative; display: inline-block;">
+                        <button class="toolbar-btn" id="actionsDropdownBtn" style="background-color: #ffffff; border: 1px solid #ced4da; color: #495057; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 13px; display: flex; align-items: center; gap: 6px;">
+                            ⚙️ Actions ▾
+                        </button>
+                        <div class="dropdown-menu" id="actionsMenu" style="display: none; position: absolute; top: 100%; left: 0; margin-top: 4px; background-color: #ffffff; min-width: 140px; border: 1px solid rgba(0,0,0,.15); border-radius: 4px; box-shadow: 0 3px 6px rgba(0,0,0,0.1); z-index: 1000;">
+                            <!-- Dynamically populated based on active profile -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-panel-right">
+                <span class="pagination-counter" id="pageIndicator">1-7 / 7</span>
+                
+                <div class="pager-buttons">
+                    <button class="pager-btn" id="prevBtn" title="Previous">‹</button>
+                    <button class="pager-btn" id="nextBtn" title="Next">›</button>
+                </div>
+
+                <div class="view-switchers">
+                    <button class="view-btn active" data-view="list" onclick="switchView('list')" title="List View">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 4h18v2H3V4zm0 7h18v2H3v-2zm0 7h18v2H3v-2z"/></svg>
+                    </button>
+                    <button class="view-btn" data-view="kanban" onclick="switchView('kanban')" title="Kanban View">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-container">
+            <!-- List View Container -->
+            <div class="table-container" id="listView">
+                <table class="odoo-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 30px;"><input type="checkbox" id="selectAllCheckbox"></th>
+                            <th>Name</th>
+                            <th>Property Type</th>
+                            <th>Postcode</th>
+                            <th>Tags</th>
+                            <th>Bedrooms</th>
+                            <th>Living Area (m²)</th>
+                            <th>Expected Price</th>
+                            <th>Selling Price</th>
+                            <th>Date Availability</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBodyContent">
+                        <tr data-id="1" onclick="openRecord('Big Villa 2')">
+                            <td><input type="checkbox" class="row-checkbox" onclick="event.stopPropagation()"></td>
+                            <td>Big Villa 2</td>
+                            <td></td><td></td><td></td>
+                            <td>2</td><td>2</td><td>1.00</td><td>0.00</td><td></td>
+                        </tr>
+                        <tr data-id="2" onclick="openRecord('Trailer home')">
+                            <td><input type="checkbox" class="row-checkbox" onclick="event.stopPropagation()"></td>
+                            <td>Trailer home</td>
+                            <td>Residential</td><td>54321</td><td></td>
+                            <td>1</td><td>10</td><td>100,000.00</td><td>0.00</td><td>Aug 10</td>
+                        </tr>
+                        <tr data-id="3" onclick="openRecord('Big Villa')">
+                            <td><input type="checkbox" class="row-checkbox" onclick="event.stopPropagation()"></td>
+                            <td>Big Villa</td>
+                            <td>Residential</td><td>12345</td><td></td>
+                            <td>6</td><td>100</td><td>1,600,000.00</td><td>1,500,000.00</td><td>Dec 8</td>
+                        </tr>
+                        <tr data-id="4" onclick="openRecord('2030 VILLA')">
+                            <td><input type="checkbox" class="row-checkbox" onclick="event.stopPropagation()"></td>
+                            <td>2030 VILLA</td>
+                            <td>Villa</td><td>00000</td><td></td>
+                            <td>2</td><td>0</td><td>20,000.00</td><td>0.00</td><td></td>
+                        </tr>
+                        <tr data-id="5" onclick="openRecord('New Villa')">
+                            <td><input type="checkbox" class="row-checkbox" onclick="event.stopPropagation()"></td>
+                            <td>New Villa</td>
+                            <td>Villa</td><td>00000</td><td></td>
+                            <td>2</td><td>0</td><td>20.00</td><td>0.00</td><td>Aug 5</td>
+                        </tr>
+                        <tr data-id="6" onclick="openRecord('hi')">
+                            <td><input type="checkbox" class="row-checkbox" onclick="event.stopPropagation()"></td>
+                            <td>hi</td>
+                            <td>Villa</td><td></td><td></td>
+                            <td>2</td><td>0</td><td>500.00</td><td>0.00</td><td></td>
+                        </tr>
+                        <tr data-id="7" onclick="openRecord('Villa')">
+                            <td><input type="checkbox" class="row-checkbox" onclick="event.stopPropagation()"></td>
+                            <td>Villa</td>
+                            <td>Villa</td><td>0000</td><td></td>
+                            <td>5</td><td>2</td><td>-500.00</td><td>0.00</td><td>Jul 23</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Kanban View Board Container -->
+            <div class="kanban-board" id="kanbanView">
+                <div class="kanban-column-vertical" onclick="expandColumn('None')">None (1)</div>
+                <div class="kanban-column" data-group="Residential">
+                    <div class="kanban-header">
+                        <span>Residential (2)</span>
+                        <button class="add-btn" onclick="addCard('Residential')">＋</button>
+                    </div>
+                    <div class="kanban-cards-list" id="cards-Residential">
+                        <div class="kanban-card" onclick="openRecord('Trailer home')">
+                            <div class="card-title">Trailer home</div>
+                            <div class="card-text">Expected Price: 100,000.00</div>
+                        </div>
+                        <div class="kanban-card" onclick="openRecord('Big Villa')">
+                            <div class="card-title">Big Villa</div>
+                            <div class="card-text">Expected Price: 1,600,000.00</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kanban-column" data-group="Villa">
+                    <div class="kanban-header">
+                        <span>Villa (4)</span>
+                        <button class="add-btn" onclick="addCard('Villa')">＋</button>
+                    </div>
+                    <div class="kanban-cards-list" id="cards-Villa">
+                        <div class="kanban-card" onclick="openRecord('2030 VILLA')">
+                            <div class="card-title">2030 VILLA</div>
+                            <div class="card-text">Expected Price: 20,000.00</div>
+                        </div>
+                        <div class="kanban-card" onclick="openRecord('New Villa')">
+                            <div class="card-title">New Villa</div>
+                            <div class="card-text">Expected Price: 20.00</div>
+                        </div>
+                        <div class="kanban-card" onclick="openRecord('hi')">
+                            <div class="card-title">hi</div>
+                            <div class="card-text">Expected Scale: 500.00</div>
+                        </div>
+                        <div class="kanban-card" onclick="openRecord('Villa')">
+                            <div class="card-title">Villa</div>
+                            <div class="card-text">Expected Price: -500.00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .preview-wrapper {
+        width: 100%;
+        max-width: 970px;
+        margin: 0 auto;
+        background: #ffffff;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+    .device-selector {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-bottom: 10px;
+        background: #f1f3f5;
+        padding: 4px;
+        border-radius: 4px;
+        width: fit-content;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .device-btn {
+        background: transparent;
+        border: none;
+        padding: 5px 8px;
+        border-radius: 3px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #495057;
+    }
+    .device-btn.active {
+        background-color: #714B67;
+        color: white;
+    }
+    .device-btn svg {
+        width: 16px;
+        height: 16px;
+        fill: currentColor;
+    }
+    .app-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        background: #ffffff;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+        overflow: hidden;
+        transition: width 0.3s ease, border 0.3s ease, box-shadow 0.3s ease;
+    }
+    .navbar {
+        background-color: #714B67;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+    .navbar-left {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+    }
+    .navbar a {
+        color: white;
+        text-decoration: none;
+    }
+    .control-panel {
+        background: #ffffff;
+        border-bottom: 1px solid #dee2e6;
+        padding: 12px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    .control-panel-left {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+    .control-panel-middle {
+        display: flex;
+        align-items: center;
+    }
+    .control-panel-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 13px;
+        color: #495057;
+        background: #ffffff;
+        padding: 4px 8px;
+        border-radius: 4px;
+    }
+    .pagination-counter {
+        font-weight: 500;
+        color: #212529;
+        min-width: 50px;
+        text-align: right;
+    }
+    .pager-buttons {
+        display: flex;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        overflow: hidden;
+        background: #fff;
+    }
+    .pager-btn {
+        background: transparent;
+        border: none;
+        padding: 2px 6px;
+        cursor: pointer;
+        color: #495057;
+        font-size: 12px;
+    }
+    .pager-btn:hover {
+        background-color: #f8f9fa;
+    }
+    .pager-btn:not(:last-child) {
+        border-right: 1px solid #ced4da;
+    }
+    .view-switchers {
+        display: flex;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        overflow: hidden;
+        background: #fff;
+    }
+    .view-btn {
+        background: transparent;
+        border: none;
+        padding: 4px 6px;
+        cursor: pointer;
+        color: #495057;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .view-btn:hover {
+        background-color: #f8f9fa;
+    }
+    .view-btn.active {
+        background-color: #e9ecef;
+        color: #000;
+    }
+    .view-btn:not(:last-child) {
+        border-right: 1px solid #ced4da;
+    }
+    .btn-primary {
+        background-color: #714B67;
+        color: white;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: 500;
+    }
+    .search-bar {
+        border: 1px solid #ced4da;
+        padding: 6px 12px;
+        border-radius: 4px;
+        width: 220px;
+        max-width: 100%;
+    }
+    .content-container {
+        padding: 16px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .table-container {
+        width: 100%;
+        overflow-x: auto;
+    }
+    .odoo-table {
+        width: 100%;
+        background: white;
+        border-collapse: collapse;
+        white-space: nowrap;
+    }
+    .odoo-table th, .odoo-table td {
+        padding: 10px 12px;
+        text-align: left;
+        border-bottom: 1px solid #dee2e6;
+        font-size: 13px;
+    }
+    .odoo-table th {
+        background-color: #fff;
+        font-weight: 600;
+        color: #495057;
+    }
+    .odoo-table tbody tr.selected-row {
+        background-color: #e8f4f8 !important;
+    }
+    .odoo-table tbody tr:hover {
+        background-color: #f1f3f5;
+    }
+    .dropdown-menu.show {
+        display: block !important;
+    }
+    .dropdown-item:hover {
+        background-color: #f1f3f5;
+        color: #16181b;
+    }
+    .kanban-board {
+        display: none;
+        gap: 16px;
+        align-items: flex-start;
+        overflow-x: auto;
+        padding-bottom: 10px;
+    }
+    .kanban-column-vertical {
+        writing-mode: vertical-lr;
+        transform: rotate(180deg);
+        background: #e9ecef;
+        border: 1px solid #ced4da;
+        padding: 12px 8px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #495057;
+        border-radius: 4px;
+        cursor: pointer;
+        text-align: center;
+        height: fit-content;
+    }
+    .kanban-column {
+        background: #ffffff;
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+        width: 320px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+    }
+    .kanban-header {
+        padding: 10px 14px;
+        font-size: 14px;
+        font-weight: 600;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #dee2e6;
+        background: #fdfdfe;
+        border-top-left-radius: 4px;
+        border-top-right-radius: 4px;
+    }
+    .add-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+        color: #6c757d;
+    }
+    .kanban-cards-list {
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .kanban-card {
+        background: #ffffff;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        padding: 10px 12px;
+        cursor: pointer;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        transition: all 0.15s ease;
+    }
+    .kanban-card:hover {
+        border-color: #714B67;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    }
+    .card-title {
+        font-weight: 600;
+        font-size: 14px;
+        color: #212529;
+        margin-bottom: 4px;
+    }
+    .card-text {
+        font-size: 12px;
+        color: #495057;
+    }
+</style>
+
+<script>
+    function triggerTryIt() {
+        const btn = document.getElementById('tryItBtn');
+        const container = document.getElementById('appContainer');
+
+        if (!btn || !container) return;
+
+        btn.style.backgroundColor = '#fdfdfd';
+        btn.style.color = '#714B67';
+        btn.style.boxShadow = '0 4px 12px rgba(113, 75, 103, 0.15)';
+        btn.style.border = '1px solid #714B67';
+
+        container.style.border = '2px solid #714B67';
+        container.style.boxShadow = '0 0 15px rgba(113, 75, 103, 0.25)';
+
+        setTimeout(() => {
+            btn.style.backgroundColor = '#714B67';
+            btn.style.color = '#ffffff';
+            btn.style.boxShadow = 'none';
+            btn.style.border = '1px solid #714B67';
+
+            container.style.border = '1px solid #dee2e6';
+            container.style.boxShadow = '0 2px 8px rgba(0,0,0,0.05)';
+        }, 1000);
+    }
+
+    function setDevice(type, userClicked = false) {
+        const container = document.getElementById('appContainer');
+        const buttons = document.querySelectorAll('.device-btn');
+        
+        buttons.forEach(btn => btn.classList.remove('active'));
+        
+        if (type === 'phone') {
+            if (userClicked) container.style.width = '380px';
+            document.getElementById('btnPhone')?.classList.add('active');
+        } else if (type === 'tab') {
+            if (userClicked) container.style.width = '640px';
+            document.getElementById('btnTab')?.classList.add('active');
+        } else {
+            if (userClicked) container.style.width = '100%';
+            document.getElementById('btnLaptop')?.classList.add('active');
+        }
+    }
+
+    let state = {
+        currentStart: 1,
+        currentEnd: 7,
+        totalItems: 7,
+        activeView: 'list',
+        currentProfile: 'admin'
+    };
+
+    function updateUI() {
+        const pageIndicator = document.getElementById('pageIndicator');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        if (pageIndicator) pageIndicator.textContent = `${state.currentStart}-${state.currentEnd} / ${state.totalItems}`;
+        if (prevBtn) prevBtn.style.opacity = state.currentStart === 1 ? '0.5' : '1';
+        if (nextBtn) nextBtn.style.opacity = state.currentEnd >= state.totalItems ? '0.5' : '1';
+    }
+
+    document.getElementById('nextBtn')?.addEventListener('click', () => {
+        if (state.currentEnd < state.totalItems) {
+            state.currentStart += 1;
+            state.currentEnd += 1;
+            updateUI();
+        }
+    });
+
+    document.getElementById('prevBtn')?.addEventListener('click', () => {
+        if (state.currentStart > 1) {
+            state.currentStart -= 1;
+            state.currentEnd -= 1;
+            updateUI();
+        }
+    });
+
+    function switchView(type) {
+        document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+        document.querySelector(`[data-view="${type}"]`)?.classList.add('active');
+
+        state.activeView = type;
+        
+        const listView = document.getElementById('listView');
+        const kanbanView = document.getElementById('kanbanView');
+
+        if (type === 'kanban') {
+            if (listView) listView.style.display = 'none';
+            if (kanbanView) kanbanView.style.display = 'flex';
+        } else {
+            if (kanbanView) kanbanView.style.display = 'none';
+            if (listView) listView.style.display = 'block';
+        }
+    }
+
+    function openRecord(name) {
+        alert(`Opening Odoo Form View for: "${name}"`);
+    }
+
+    function createNewRecord() {
+        const name = prompt("Enter new property name:");
+        if (name) {
+            alert(`Creating new record "${name}" via Odoo model controller.`);
+        }
+    }
+
+    function addCard(groupName) {
+        const name = prompt(`Add property to ${groupName}:`);
+        if (name) {
+            const list = document.getElementById(`cards-${groupName}`);
+            if (list) {
+                const card = document.createElement('div');
+                card.className = 'kanban-card';
+                card.innerHTML = `<div class="card-title">${name}</div><div class="card-text">Expected Price: 0.00</div>`;
+                card.onclick = () => openRecord(name);
+                list.appendChild(card);
+            }
+        }
+    }
+
+    function expandColumn(groupName) {
+        alert(`Expanding collapsed group column: ${groupName}`);
+    }
+
+    function filterContent() {
+        const searchInput = document.getElementById('searchInput');
+        if (!searchInput) return;
+        const query = searchInput.value.toLowerCase();
+        
+        document.querySelectorAll('#listView tbody tr').forEach(row => {
+            row.style.display = row.textContent.toLowerCase().includes(query) ? '' : 'none';
+        });
+
+        document.querySelectorAll('.kanban-card').forEach(card => {
+            card.style.display = card.textContent.toLowerCase().includes(query) ? 'block' : 'none';
+        });
+    }
+
+    function populateActionsMenu() {
+        const actionsMenu = document.getElementById('actionsMenu');
+        if (!actionsMenu) return;
+
+        if (state.currentProfile === 'admin') {
+            actionsMenu.innerHTML = `
+                <a class="dropdown-item" href="#" data-action="duplicate" style="padding: 8px 16px; color: #212529; text-decoration: none; display: block; font-size: 13px;">Duplicate</a>
+                <a class="dropdown-item" href="#" data-action="archive" style="padding: 8px 16px; color: #212529; text-decoration: none; display: block; font-size: 13px;">Archive</a>
+                <a class="dropdown-item" href="#" data-action="unarchive" style="padding: 8px 16px; color: #212529; text-decoration: none; display: block; font-size: 13px;">Unarchive</a>
+                <a class="dropdown-item" href="#" data-action="export" style="padding: 8px 16px; color: #212529; text-decoration: none; display: block; font-size: 13px;">Export</a>
+                <a class="dropdown-item" href="#" data-action="delete" style="padding: 8px 16px; color: #dc3545; text-decoration: none; display: block; font-size: 13px;">Delete</a>
+            `;
+        } else {
+            // Test Agent gets only delete, archive, and unarchive
+            actionsMenu.innerHTML = `
+                <a class="dropdown-item" href="#" data-action="Duplicate" style="padding: 8px 16px; color:#212529; text-decoration: none; display: block; font-size: 13px;">Duplicate</a>
+                <a class="dropdown-item" href="#" data-action="archive" style="padding: 8px 16px; color: #212529; text-decoration: none; display: block; font-size: 13px;">Archive</a>
+                <a class="dropdown-item" href="#" data-action="unarchive" style="padding: 8px 16px; color: #212529; text-decoration: none; display: block; font-size: 13px;">Unarchive</a>
+            `;
+        }
+        bindActionItems();
+    }
+
+    function bindActionItems() {
+        document.querySelectorAll('.dropdown-item').forEach(item => {
+            item.replaceWith(item.cloneNode(true));
+        });
+
+        document.querySelectorAll('.dropdown-item').forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const actionType = e.target.getAttribute('data-action');
+                const selectedIds = Array.from(document.querySelectorAll('.row-checkbox:checked'))
+                    .map(chk => chk.closest('tr').getAttribute('data-id'));
+                
+                alert(`Action "${actionType}" triggered for IDs: ${selectedIds.join(', ')}`);
+                const actionsMenu = document.getElementById('actionsMenu');
+                if (actionsMenu) actionsMenu.classList.remove('show');
+            });
+        });
+    }
+
+    // Interactive Selection Logic & Action Menus
+    function bindSelectionEvents() {
+        const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+        const rowCheckboxes = document.querySelectorAll('.row-checkbox');
+        const searchInput = document.getElementById('searchInput');
+        const selectionToolbar = document.getElementById('selectionToolbar');
+        const selectedCountSpan = document.getElementById('selectedCount');
+        const clearSelectionBtn = document.getElementById('clearSelection');
+        
+        const actionsDropdownBtn = document.getElementById('actionsDropdownBtn');
+        const actionsMenu = document.getElementById('actionsMenu');
+
+        function updateSelectionState() {
+            const currentCheckboxes = document.querySelectorAll('.row-checkbox');
+            const checkedRows = document.querySelectorAll('.row-checkbox:checked');
+            const count = checkedRows.length;
+
+            currentCheckboxes.forEach(chk => {
+                const tr = chk.closest('tr');
+                if (chk.checked) {
+                    tr.classList.add('selected-row');
+                } else {
+                    tr.classList.remove('selected-row');
+                }
+            });
+
+            if (count > 0) {
+                if (searchInput) searchInput.style.display = 'none';
+                if (selectionToolbar) selectionToolbar.style.display = 'flex';
+                if (selectedCountSpan) selectedCountSpan.textContent = count;
+            } else {
+                if (searchInput) searchInput.style.display = 'block';
+                if (selectionToolbar) selectionToolbar.style.display = 'none';
+                if (actionsMenu) actionsMenu.classList.remove('show');
+            }
+        }
+
+        rowCheckboxes.forEach(checkbox => {
+            checkbox.replaceWith(checkbox.cloneNode(true));
+        });
+        
+        document.querySelectorAll('.row-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', updateSelectionState);
+        });
+
+        if (selectAllCheckbox) {
+            selectAllCheckbox.replaceWith(selectAllCheckbox.cloneNode(true));
+            const newSelectAll = document.getElementById('selectAllCheckbox');
+            newSelectAll.addEventListener('change', (e) => {
+                document.querySelectorAll('.row-checkbox').forEach(checkbox => {
+                    checkbox.checked = e.target.checked;
+                });
+                updateSelectionState();
+            });
+        }
+
+        if (clearSelectionBtn) {
+            clearSelectionBtn.replaceWith(clearSelectionBtn.cloneNode(true));
+            const newClearBtn = document.getElementById('clearSelection');
+            newClearBtn.addEventListener('click', () => {
+                document.querySelectorAll('.row-checkbox').forEach(checkbox => {
+                    checkbox.checked = false;
+                });
+                if (selectAllCheckbox) selectAllCheckbox.checked = false;
+                updateSelectionState();
+            });
+        }
+
+        if (actionsDropdownBtn && actionsMenu) {
+            actionsDropdownBtn.replaceWith(actionsDropdownBtn.cloneNode(true));
+            const newActionBtn = document.getElementById('actionsDropdownBtn');
+
+            newActionBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                actionsMenu.classList.toggle('show');
+            });
+        }
+
+        populateActionsMenu();
+    }
+
+    window.addEventListener('click', () => {
+        const actionsMenu = document.getElementById('actionsMenu');
+        if (actionsMenu && actionsMenu.classList.contains('show')) {
+            actionsMenu.classList.remove('show');
+        }
+    });
+
+    // Profile Switcher Logic integration
+    const profileBtn = document.getElementById('userProfileBtn');
+    const dropdown = document.getElementById('profileDropdown');
+    const currentUserName = document.getElementById('currentUserName');
+    const currentUserAvatar = document.getElementById('currentUserAvatar');
+    const breadcrumbTitle = document.getElementById('breadcrumbTitle');
+    const tableBodyContent = document.getElementById('tableBodyContent');
+
+    profileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+    });
+
+    window.addEventListener('click', () => {
+        dropdown.style.display = 'none';
+    });
+
+    document.querySelectorAll('.profile-switch-option').forEach(option => {
+        option.addEventListener('click', function() {
+            const profileType = this.getAttribute('data-profile');
+            state.currentProfile = profileType;
+            
+            if (profileType === 'admin') {
+                currentUserName.textContent = 'Mitchell Admin';
+                currentUserAvatar.textContent = 'M';
+                currentUserAvatar.style.backgroundColor = '#714B67';
+                breadcrumbTitle.textContent = 'Properties';
+                state.totalItems = 7;
+                state.currentStart = 1;
+                state.currentEnd = 7;
+                updateUI();
+                tableBodyContent.innerHTML = `
+                    <tr data-id="1" onclick="openRecord('Big Villa 2')">
+                        <td><input type="checkbox" class="row-checkbox" onclick="event.stopPropagation()"></td>
+                        <td>Big Villa 2</td>
+                        <td></td><td></td><td></td>
+                        <td>2</td><td>2</td><td>1.00</td><td>0.00</td><td></td>
+                    </tr>
+                    <tr data-id="2" onclick="openRecord('Trailer home')">
+                        <td><input type="checkbox" class="row-checkbox" onclick="event.stopPropagation()"></td>
+                        <td>Trailer home</td>
+                        <td>Residential</td><td>54321</td><td></td>
+                        <td>1</td><td>10</td><td>100,000.00</td><td>0.00</td><td>Aug 10</td>
+                    </tr>
+                    <tr data-id="3" onclick="openRecord('Big Villa')">
+                        <td><input type="checkbox" class="row-checkbox" onclick="event.stopPropagation()"></td>
+                        <td>Big Villa</td>
+                        <td>Residential</td><td>12345</td><td></td>
+                        <td>6</td><td>100</td><td>1,600,000.00</td><td>1,500,000.00</td><td>Dec 8</td>
+                    </tr>
+                    <tr data-id="4" onclick="openRecord('2030 VILLA')">
+                        <td><input type="checkbox" class="row-checkbox" onclick="event.stopPropagation()"></td>
+                        <td>2030 VILLA</td>
+                        <td>Villa</td><td>00000</td><td></td>
+                        <td>2</td><td>0</td><td>20,000.00</td><td>0.00</td><td></td>
+                    </tr>
+                    <tr data-id="5" onclick="openRecord('New Villa')">
+                        <td><input type="checkbox" class="row-checkbox" onclick="event.stopPropagation()"></td>
+                        <td>New Villa</td>
+                        <td>Villa</td><td>00000</td><td></td>
+                        <td>2</td><td>0</td><td>20.00</td><td>0.00</td><td>Aug 5</td>
+                    </tr>
+                    <tr data-id="6" onclick="openRecord('hi')">
+                        <td><input type="checkbox" class="row-checkbox" onclick="event.stopPropagation()"></td>
+                        <td>hi</td>
+                        <td>Villa</td><td></td><td></td>
+                        <td>2</td><td>0</td><td>500.00</td><td>0.00</td><td></td>
+                    </tr>
+                    <tr data-id="7" onclick="openRecord('Villa')">
+                        <td><input type="checkbox" class="row-checkbox" onclick="event.stopPropagation()"></td>
+                        <td>Villa</td>
+                        <td>Villa</td><td>0000</td><td></td>
+                        <td>5</td><td>2</td><td>-500.00</td><td>0.00</td><td>Jul 23</td>
+                    </tr>
+                `;
+            } else {
+                currentUserName.textContent = 'Test Agent';
+                currentUserAvatar.textContent = 'T';
+                currentUserAvatar.style.backgroundColor = '#008784';
+                breadcrumbTitle.textContent = 'Properties (Agent View)';
+                state.totalItems = 3;
+                state.currentStart = 1;
+                state.currentEnd = 3;
+                updateUI();
+                tableBodyContent.innerHTML = `
+                    <tr data-id="101" onclick="openRecord('Trailer home')">
+                        <td><input type="checkbox" class="row-checkbox" onclick="event.stopPropagation()"></td>
+                        <td>Trailer home</td>
+                        <td>Residential</td><td>54321</td><td></td>
+                        <td>1</td><td>10</td><td>400,000.00</td><td>0.00</td><td>Aug 10</td>
+                    </tr>
+                    <tr data-id="102" onclick="openRecord('2030 VILLA')">
+                        <td><input type="checkbox" class="row-checkbox" onclick="event.stopPropagation()"></td>
+                        <td>2030 VILLA</td>
+                        <td>Villa</td><td>00000</td><td></td>
+                        <td>2</td><td>0</td><td>20,000.00</td><td>0.00</td><td></td>
+                    </tr>
+                    <tr data-id="103" onclick="openRecord('New Villa')">
+                        <td><input type="checkbox" class="row-checkbox" onclick="event.stopPropagation()"></td>
+                        <td>New Villa</td>
+                        <td>Villa</td><td>00000</td><td></td>
+                        <td>2</td><td>0</td><td>20.00</td><td>0.00</td><td>Aug 5</td>
+                    </tr>
+                `;
+            }
+
+            document.getElementById('selectionToolbar').style.display = 'none';
+            document.getElementById('searchInput').style.display = 'block';
+            if (document.getElementById('selectAllCheckbox')) {
+                document.getElementById('selectAllCheckbox').checked = false;
+            }
+
+            bindSelectionEvents();
+            dropdown.style.display = 'none';
+        });
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const btn = document.getElementById('tryItBtn');
+        if (btn) {
+            btn.addEventListener('click', triggerTryIt);
+        }
+
+        const container = document.getElementById('appContainer');
+        if (container) {
+            setDevice('phone', false);
+
+            const resizeObserver = new ResizeObserver(entries => {
+                for (let entry of entries) {
+                    const currentWidth = entry.contentRect.width;
+                    if (currentWidth >= 360 && currentWidth <= 540) {
+                        setDevice('phone', false);
+                    } else if (currentWidth > 540 && currentWidth <= 720) {
+                        setDevice('tab', false);
+                    } else if (currentWidth > 720) {
+                        setDevice('laptop', false);
+                    }
+                }
+            });
+            resizeObserver.observe(container);
+        }
+
+        bindSelectionEvents();
+    });
+</script>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JS Test</title>
+</head>
+
+<body>
+
+<h1>JavaScript Test</h1>
+
+<button id="testButton">
+    Click Me
+</button>
+
+<script>
+
+(function () {
+
+    'use strict';
+
+    var button = document.getElementById('testButton');
+
+    if (button) {
+
+        button.addEventListener('click', function () {
+
+            alert('JavaScript is working!');
+
+        });
+
+    }
+
+})();
+
+</script>
+
+</body>
+</html>
