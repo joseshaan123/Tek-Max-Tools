@@ -24,7 +24,6 @@
       box-shadow: 0 10px 40px rgba(13, 43, 74, 0.08);
     }
 
-    /* Nav */
     .pill-navbar {
       position: fixed;
       bottom: 28px;
@@ -51,7 +50,6 @@
     .nav-link:hover { color: #FF7A00; background: rgba(255,122,0,0.08); }
     .nav-link.active { background: #0D2B4A; color: white; }
 
-    /* Hero */
     .hero {
       min-height: 100vh;
       display: flex;
@@ -91,7 +89,6 @@
       height: 68vh;
       border-radius: 32px;
       overflow: hidden;
-      position: relative;
     }
     .hero-img img {
       width: 100%;
@@ -99,7 +96,6 @@
       object-fit: cover;
     }
 
-    /* Sections */
     section { padding: 110px 7%; }
     .section-title {
       font-size: 2.6rem;
@@ -138,27 +134,16 @@
     }
     .card p { color: #4A5568; line-height: 1.7; }
 
-    /* Reveal Animations */
-    .reveal {
+    /* Scroll Reveal Classes */
+    .reveal-left, .reveal-right {
       opacity: 0;
-      transform: translateX(-60px);
-      animation: slideInLeft 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .reveal-right {
-      opacity: 0;
-      transform: translateX(60px);
-      animation: slideInRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .delay-1 { animation-delay: 0.15s; }
-    .delay-2 { animation-delay: 0.3s; }
-    .delay-3 { animation-delay: 0.45s; }
-    .delay-4 { animation-delay: 0.6s; }
-
-    @keyframes slideInLeft {
-      to { opacity: 1; transform: translateX(0); }
-    }
-    @keyframes slideInRight {
-      to { opacity: 1; transform: translateX(0); }
+    .reveal-left { transform: translateX(-80px); }
+    .reveal-right { transform: translateX(80px); }
+    .reveal-left.active, .reveal-right.active {
+      opacity: 1;
+      transform: translateX(0);
     }
 
     @media (max-width: 900px) {
@@ -181,28 +166,28 @@
 
   <section class="hero">
     <div class="hero-text">
-      <h1 class="reveal">Same Heart.<br><span class="accent">Different Pulse.</span></h1>
-      <p class="reveal delay-1">Trusted since 2012. We design, manufacture, and deliver high-precision tooling systems — plastic injection moulds, rubber moulds, specialized tire and bladder moulds, and bespoke machinery for heavy industries. Tier-1 partner to Volkswagen, Skoda, Force Motors, and General Motors.</p>
-      <a href="#services" class="cta reveal delay-2">Explore Solutions</a>
+      <h1 class="reveal-left">Same Heart.<br><span class="accent">Different Pulse.</span></h1>
+      <p class="reveal-left">Trusted since 2012. We design, manufacture, and deliver high-precision tooling systems — plastic injection moulds, rubber moulds, specialized tire and bladder moulds, and bespoke machinery for heavy industries. Tier-1 partner to Volkswagen, Skoda, Force Motors, and General Motors.</p>
+      <a href="#services" class="cta reveal-left">Explore Solutions</a>
     </div>
-    <div class="hero-img glass reveal-right delay-1">
+    <div class="hero-img glass reveal-right">
       <img src="/images/home sec1 img1.jpg" alt="TEK MAX manufacturing">
     </div>
   </section>
 
   <section>
-    <h2 class="section-title reveal">Trusted Since 2012</h2>
-    <p class="section-sub reveal delay-1">For over a decade, we have been at the forefront of industrial engineering, specializing in the end-to-end design, manufacturing, and global distribution of high-precision tooling systems. Our core expertise lies in developing complex plastic injection moulds, rubber moulds, specialized tire and bladder moulds, and bespoke machinery tailored specifically for heavy industries.</p>
+    <h2 class="section-title reveal-left">Trusted Since 2012</h2>
+    <p class="section-sub reveal-right">For over a decade, we have been at the forefront of industrial engineering, specializing in the end-to-end design, manufacturing, and global distribution of high-precision tooling systems. Our core expertise lies in developing complex plastic injection moulds, rubber moulds, specialized tire and bladder moulds, and bespoke machinery tailored specifically for heavy industries.</p>
     <div class="cards">
-      <div class="card glass reveal delay-1">
+      <div class="card glass reveal-left">
         <h3>Active Since 2012</h3>
         <p>Over a decade of proven expertise in handling complex industrial engineering projects and new model developments.</p>
       </div>
-      <div class="card glass reveal delay-2">
+      <div class="card glass reveal-left">
         <h3>On-Demand Technical Team</h3>
         <p>Ready to execute quick repairs, precise mould corrections, and urgent technical modifications based on exact customer specifications.</p>
       </div>
-      <div class="card glass reveal delay-3">
+      <div class="card glass reveal-right">
         <h3>Competitive Sourcing & Pricing</h3>
         <p>Our seasoned design team optimizes blueprints to source materials globally, passing maximum value and cost savings to our clients.</p>
       </div>
@@ -210,23 +195,36 @@
   </section>
 
   <section id="services" style="background:#fff;">
-    <h2 class="section-title reveal">Engineering Solutions Across Key Industries</h2>
-    <p class="section-sub reveal delay-1">Delivering excellence in manufacturing, assembling, and delivering machinery to multiple channels.</p>
+    <h2 class="section-title reveal-right">Engineering Solutions Across Key Industries</h2>
+    <p class="section-sub reveal-left">Delivering excellence in manufacturing, assembling, and delivering machinery to multiple channels.</p>
     <div class="cards">
-      <div class="card glass reveal-right delay-1">
+      <div class="card glass reveal-right">
         <h3>Automotive Tooling Solutions</h3>
         <p>Custom design and production of high-grade plastic injection moulds, rubber moulds, and automotive components built to rigorous OEM standards.</p>
       </div>
-      <div class="card glass reveal-right delay-2">
+      <div class="card glass reveal-left">
         <h3>Agricultural Machinery</h3>
         <p>Robust engineering solutions for the agricultural sector, specialized tier and mould solutions, and heavy-duty tool management systems.</p>
       </div>
-      <div class="card glass reveal-right delay-3">
+      <div class="card glass reveal-right">
         <h3>Global Sourcing & Supply Chain</h3>
         <p>Optimized networks in India and China for component sourcing to reduce overheads and timelines.</p>
       </div>
     </div>
   </section>
 
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        } else {
+          entry.target.classList.remove('active');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal-left, .reveal-right').forEach(el => observer.observe(el));
+  </script>
 </body>
 </html>
