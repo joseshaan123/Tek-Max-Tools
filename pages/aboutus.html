@@ -140,6 +140,30 @@
       .hero-img { width: 100%; height: 40vh; }
       .navbar { padding: 8px 12px; }
     }
+  
+    .pillars-wrapper {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .pillars-line {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, transparent, #FF7A00, transparent);
+      transform: translateX(-50%);
+      opacity: 0.6;
+      box-shadow: 0 0 8px #FF7A00;
+      z-index: 0;
+    }
+    .pillars-wrapper .card {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 40px;
+    }
+
   </style>
 </head>
 <body>
@@ -187,16 +211,17 @@
 
   <section style="background:#fff;">
     <h2 class="section-title reveal-up">The Pillars Of Our Massive Work</h2>
-    <div class="cards">
-      <div class="card glass reveal-left">
+    <div class="pillars-wrapper">
+      <div class="pillars-line"></div>
+      <div class="card glass reveal-left" style="transition-delay: 0.1s;">
         <h3>Visionary In-House Design</h3>
         <p>Every project begins with our experienced design team. We don't just look at blueprints; we study the exact real-world application, stress factors, and operational environment of your tool or machine. This ensures that our engineering solves your long-term structural challenges before fabrication even begins.</p>
       </div>
-      <div class="card glass reveal-up">
+      <div class="card glass reveal-up" style="transition-delay: 0.3s;">
         <h3>Strategic Global Sourcing</h3>
         <p>By blending premium engineering with an elite international sourcing network spanning major industrial hubs like China and India, we achieve the perfect equilibrium. We deliver world-class, premium-grade materials and tooling at highly competitive global price points.</p>
       </div>
-      <div class="card glass reveal-right">
+      <div class="card glass reveal-right" style="transition-delay: 0.5s;">
         <h3>Absolute Time & Quality Guarantees</h3>
         <p>We treat your timelines as binding legal covenants. Every custom machine, industrial mould, or precision component we deliver is backed by an ironclad guarantee on quality and timeframes, cross-coordinated across the globe.</p>
       </div>
