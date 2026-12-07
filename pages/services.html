@@ -19,51 +19,78 @@
     .pill-navbar a { padding: 10px 18px; text-decoration: none; color: #0D2B4A; font-weight: 500; border-radius: 40px; transition: 0.2s; }
     .pill-navbar a.active, .pill-navbar a:hover { background: #0D2B4A; color: #FF7A00; }
     .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 10px; background: rgba(255,255,255,0.9); border-radius: 12px; border: 1px solid rgba(13,43,74,0.1); }
-    .nav-toggle span { width: 22px; height: 2px; background: #0D2B4A; border-radius: 2px; transition: 0.3s; }
+    .nav-toggle span { width: 22px; height: 2px; background: #0D2B4A; border-radius: 2px; }
     .nav-links { display: flex; gap: 4px; }
     @media (max-width: 768px) {
       .nav-toggle { display: flex; }
-      .nav-links { display: none; position: absolute; bottom: 70px; left: 50%; transform: translateX(-50%); flex-direction: column; background: rgba(255,255,255,0.95); backdrop-filter: blur(16px); border-radius: 16px; padding: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.15); min-width: 180px; text-align: center; }
+      .nav-links { display: none; position: absolute; bottom: 70px; left: 50%; transform: translateX(-50%); flex-direction: column; background: rgba(255,255,255,0.95); backdrop-filter: blur(16px); border-radius: 16px; padding: 12px; min-width: 180px; text-align: center; }
       .nav-links.open { display: flex; }
-      .pill-navbar { padding: 8px; }
     }
 
-    .hero { text-align: center; padding: 100px 6% 60px; }
-    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; margin-bottom: 16px; }
-    .section { padding: 60px 6%; }
-    .section-title { font-size: 1.8rem; font-weight: 700; margin-bottom: 40px; color: #0D2B4A; }
+    .hero { text-align: center; padding: 80px 6% 40px; }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
 
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; max-width: 1200px; margin: 0 auto; }
-    .card {
-      background: rgba(255,255,255,0.75); backdrop-filter: blur(16px);
-      border: 1px solid rgba(255,255,255,0.4); border-radius: 20px;
-      padding: 28px; transition: all 0.5s ease; position: relative;
+    .section { padding: 50px 6%; }
+    .section-title { text-align: center; font-size: 1.7rem; margin-bottom: 32px; font-weight: 700; }
+
+    .slab-container {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 12px;
+      max-width: 1000px;
+      margin: 0 auto;
+      height: 280px;
     }
-    .card.highlight {
-      transform: translateY(-8px);
-      background: rgba(255,255,255,0.9);
-      backdrop-filter: blur(22px);
-      box-shadow: 0 12px 40px rgba(255, 122, 0, 0.15);
-      border-color: rgba(255, 122, 0, 0.4);
+    .slab {
+      flex: 1;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0D2B4A;
+      cursor: pointer;
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+      position: relative;
     }
-    .card.highlight h3 { color: #FF7A00; }
-    .card h3 { font-size: 1.25rem; margin-bottom: 12px; color: #0D2B4A; transition: 0.3s; }
-    .card p { color: #4A5568; line-height: 1.7; font-size: 0.95rem; }
+    .slab.active {
+      flex: 4;
+      background: rgba(255,255,255,0.95);
+      box-shadow: 0 10px 30px rgba(255,122,0,0.12);
+    }
+    .slab-number { font-size: 2.4rem; opacity: 0.8; }
+    .slab-content {
+      position: absolute;
+      inset: 0;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .slab.active .slab-content { opacity: 1; }
+    .slab.active .slab-number { display: none; }
+    .slab-content h3 { font-size: 1.3rem; margin-bottom: 10px; color: #FF7A00; }
+    .slab-content p { font-size: 0.92rem; line-height: 1.6; color: #4A5568; }
 
     .main-corporate-footer { background: #0D2B4A; color: white; padding: 60px 6% 100px; }
-    .footer-grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; text-align: left; }
+    .footer-grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; }
     .footer-column-heading { color: #FF7A00; margin-bottom: 16px; }
-    .footer-links-list, .footer-services-static-list { list-style: none; }
-    .footer-links-list li, .footer-services-static-list li { margin-bottom: 18px; }
+    .footer-links-list { list-style: none; }
+    .footer-links-list li { margin-bottom: 18px; }
     .footer-links-list a { color: white; text-decoration: none; }
-    .footer-links-list a:hover { color: #FF7A00; }
-    .social-icon-row { display: flex; gap: 16px; margin-top: 12px; }
-    .social-link-item { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.3); border-radius: 50%; color: white; }
-    .social-link-item svg { width: 20px; height: 20px; }
-    .social-link-item:hover { background: #FF7A00; border-color: #FF7A00; }
-    .finalp { text-align: center; margin-top: 40px; opacity: 0.7; }
-    .brand-logo-img { height: 50px; width: auto; }
+    .social-icon-row { display: flex; gap: 16px; }
+    .social-link-item { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.3); border-radius: 50%; }
+    .brand-logo-img { height: 50px; }
     .logo-white-block { background: white; padding: 10px 16px; border-radius: 10px; display: inline-block; }
+    .finalp { text-align: center; margin-top: 40px; opacity: 0.7; }
   </style>
 </head>
 <body>
@@ -86,69 +113,36 @@
 
   <section class="section">
     <h2 class="section-title">1. Precision Tooling & Industrial Mould Design</h2>
-    <div class="cards">
-      <div class="card">
-        <h3>Plastic Injection Moulds</h3>
-        <p>We design and manufacture high-performance plastic injection moulds engineered for flawless, high-volume production. Our tooling solutions ensure dimensional accuracy, long life cycles, and consistent part quality.</p>
-      </div>
-      <div class="card">
-        <h3>Rubber & Elastomer Moulding</h3>
-        <p>Our rubber moulding solutions are built for complex geometries and high durability. We specialize in heavy-duty moulds designed to handle extreme pressure and temperature conditions.</p>
-      </div>
-      <div class="card">
-        <h3>Tyre & Bladder Tooling</h3>
-        <p>We deliver high-precision tyre and bladder moulds sourced through a vetted global network. Our solutions ensure optimal curing performance, tread accuracy, and long-term durability.</p>
-      </div>
+    <div class="slab-container" data-auto>
+      <div class="slab active"><span class="slab-number">1</span><div class="slab-content"><h3>Plastic Injection Moulds</h3><p>We design and manufacture high-performance plastic injection moulds engineered for flawless, high-volume production.</p></div></div>
+      <div class="slab"><span class="slab-number">2</span><div class="slab-content"><h3>Rubber & Elastomer Moulding</h3><p>Our rubber moulding solutions are built for complex geometries and high durability.</p></div></div>
+      <div class="slab"><span class="slab-number">3</span><div class="slab-content"><h3>Tyre & Bladder Tooling</h3><p>We deliver high-precision tyre and bladder moulds sourced through a vetted global network.</p></div></div>
     </div>
   </section>
 
   <section class="section">
     <h2 class="section-title">2. Automotive OEM Project Management</h2>
-    <div class="cards">
-      <div class="card">
-        <h3>New Model Development</h3>
-        <p>We provide complete engineering and tooling support for new vehicle models, transforming concepts into fully operational production lines with precision and reliability.</p>
-      </div>
-      <div class="card">
-        <h3>International Project Transfers</h3>
-        <p>We manage the relocation of manufacturing systems and tooling across countries, ensuring seamless transitions with minimal downtime and full operational continuity.</p>
-      </div>
+    <div class="slab-container" data-auto>
+      <div class="slab active"><span class="slab-number">1</span><div class="slab-content"><h3>New Model Development</h3><p>We provide complete engineering and tooling support for new vehicle models.</p></div></div>
+      <div class="slab"><span class="slab-number">2</span><div class="slab-content"><h3>International Project Transfers</h3><p>We manage the relocation of manufacturing systems and tooling across countries.</p></div></div>
     </div>
   </section>
 
   <section class="section">
     <h2 class="section-title">3. Engineering Support & Agricultural Solutions</h2>
-    <div class="cards">
-      <div class="card">
-        <h3>Mould Repair & Optimization</h3>
-        <p>Our expert engineering team delivers rapid repair, correction, and optimization services for existing moulds, ensuring minimal downtime and maximum performance.</p>
-      </div>
-      <div class="card">
-        <h3>Agricultural Machinery Development</h3>
-        <p>We design and develop specialized agricultural machinery tailored to modern farming needs, ensuring efficiency, durability, and enhanced field performance.</p>
-      </div>
-      <div class="card">
-        <h3>Macerators & Spare Parts Supply</h3>
-        <p>We supply high-performance macerators and precision-engineered spare parts, ensuring smooth operation, reduced blockages, and reliable long-term usage.</p>
-      </div>
+    <div class="slab-container" data-auto>
+      <div class="slab active"><span class="slab-number">1</span><div class="slab-content"><h3>Mould Repair & Optimization</h3><p>Our expert engineering team delivers rapid repair and optimization services.</p></div></div>
+      <div class="slab"><span class="slab-number">2</span><div class="slab-content"><h3>Agricultural Machinery Development</h3><p>We design specialized agricultural machinery tailored to modern farming needs.</p></div></div>
+      <div class="slab"><span class="slab-number">3</span><div class="slab-content"><h3>Macerators & Spare Parts Supply</h3><p>We supply high-performance macerators and precision-engineered spare parts.</p></div></div>
     </div>
   </section>
 
   <section class="section">
     <h2 class="section-title">4. Advanced Agricultural Engineering Solutions</h2>
-    <div class="cards">
-      <div class="card">
-        <h3>Bespoke Agricultural Machinery Development</h3>
-        <p>We design and develop specialized agricultural machinery tailored to modern farming needs, ensuring efficiency, durability, and long-term performance in demanding field conditions.</p>
-      </div>
-      <div class="card">
-        <h3>High-Performance Macerators & Distributors</h3>
-        <p>Our tool-steel maceration systems are engineered for smooth material processing, preventing blockages and ensuring consistent, even distribution across agricultural fields.</p>
-      </div>
-      <div class="card">
-        <h3>Component & Spare Parts Sourcing</h3>
-        <p>We supply high-quality, custom-fabricated components globally, manufactured according to exact client specifications, ensuring reliability and performance.</p>
-      </div>
+    <div class="slab-container" data-auto>
+      <div class="slab active"><span class="slab-number">1</span><div class="slab-content"><h3>Bespoke Agricultural Machinery Development</h3><p>We design specialized agricultural machinery for demanding field conditions.</p></div></div>
+      <div class="slab"><span class="slab-number">2</span><div class="slab-content"><h3>High-Performance Macerators & Distributors</h3><p>Our tool-steel maceration systems ensure smooth material processing.</p></div></div>
+      <div class="slab"><span class="slab-number">3</span><div class="slab-content"><h3>Component & Spare Parts Sourcing</h3><p>We supply high-quality custom-fabricated components globally.</p></div></div>
     </div>
   </section>
 
@@ -229,32 +223,25 @@
     <p>@ 2026 TekMax Tools.All Rights Reserved</p>
   </div>
 </footer>
-
   <script>
     const toggle = document.querySelector('.nav-toggle');
     const links = document.querySelector('.nav-links');
-    if (toggle && links) {
-      toggle.addEventListener('click', () => links.classList.toggle('open'));
-    }
+    if (toggle) toggle.addEventListener('click', () => links.classList.toggle('open'));
 
-    // Auto-Highlight Cycle
-    const cards = document.querySelectorAll('.card');
-    let current = 0;
-    let paused = false;
+    document.querySelectorAll('.slab-container[data-auto]').forEach(container => {
+      const slabs = container.querySelectorAll('.slab');
+      let idx = 0;
+      let paused = false;
 
-    function highlightNext() {
-      if (paused || cards.length === 0) return;
-      cards.forEach(c => c.classList.remove('highlight'));
-      cards[current].classList.add('highlight');
-      current = (current + 1) % cards.length;
-    }
-
-    setInterval(highlightNext, 2500);
-    highlightNext();
-
-    cards.forEach(card => {
-      card.addEventListener('mouseenter', () => paused = true);
-      card.addEventListener('mouseleave', () => paused = false);
+      function cycle() {
+        if (paused) return;
+        slabs.forEach(s => s.classList.remove('active'));
+        slabs[idx].classList.add('active');
+        idx = (idx + 1) % slabs.length;
+      }
+      setInterval(cycle, 2800);
+      container.addEventListener('mouseenter', () => paused = true);
+      container.addEventListener('mouseleave', () => paused = false);
     });
   </script>
 </body>
