@@ -191,6 +191,55 @@
     }
 
   
+    
+    .pill-navbar a {
+      padding: 10px 18px;
+      text-decoration: none;
+      color: #0D2B4A;
+      font-weight: 500;
+      border-radius: 40px;
+      transition: 0.2s;
+    }
+    .pill-navbar a.active, .pill-navbar a:hover {
+      background: #0D2B4A;
+      color: #FF7A00;
+    }
+
+  
+    
+    .nav-toggle span {
+      width: 22px;
+      height: 2px;
+      background: #0D2B4A;
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+    .nav-links {
+      display: flex;
+      gap: 4px;
+    }
+    @media (max-width: 768px) {
+      
+      .nav-links {
+        display: none;
+        position: absolute;
+        bottom: 70px;
+        left: 50%;
+        transform: translateX(-50%);
+        flex-direction: column;
+        background: rgba(255,255,255,0.95);
+        backdrop-filter: blur(16px);
+        border-radius: 16px;
+        padding: 12px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        min-width: 180px;
+        text-align: center;
+      }
+      .nav-links.open { display: flex; }
+      
+    }
+
+  
     .pill-navbar {
       position: fixed;
       bottom: 20px;
@@ -220,8 +269,6 @@
       background: #0D2B4A;
       color: #FF7A00;
     }
-
-  
     .nav-toggle {
       display: none;
       flex-direction: column;
@@ -239,10 +286,7 @@
       border-radius: 2px;
       transition: 0.3s;
     }
-    .nav-links {
-      display: flex;
-      gap: 4px;
-    }
+    .nav-links { display: flex; gap: 4px; }
     @media (max-width: 768px) {
       .nav-toggle { display: flex; }
       .nav-links {
