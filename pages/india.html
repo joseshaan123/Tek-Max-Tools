@@ -62,6 +62,50 @@
       .footer-column-heading { text-align: center; }
       .social-icon-row { justify-content: center; }
     }
+  
+    .slab-container {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 12px;
+      max-width: 1100px;
+      margin: 20px auto 0;
+      min-height: 300px;
+    }
+    .slab {
+      flex: 1;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0D2B4A;
+      cursor: pointer;
+      transition: all 0.5s ease;
+      overflow: hidden;
+      position: relative;
+      min-width: 60px;
+    }
+    .slab.active { flex: 5; background: rgba(255,255,255,0.95); box-shadow: 0 10px 30px rgba(255,122,0,0.12); }
+    .slab-number { font-size: 2rem; opacity: 0.7; }
+    .slab-content { position: absolute; inset: 0; padding: 20px; display: flex; align-items: center; gap: 14px; opacity: 0; transition: 0.3s; }
+    .slab.active .slab-content { opacity: 1; }
+    .slab.active .slab-number { display: none; }
+    .slab-content img { width: 140px; height: 110px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
+    .slab-text h3 { font-size: 1.2rem; margin-bottom: 6px; color: #FF7A00; }
+    .slab-text p { font-size: 0.9rem; line-height: 1.6; color: #4A5568; }
+    @media (max-width: 768px) {
+      .slab-container { flex-direction: column; min-height: auto; }
+      .slab { min-height: 70px; }
+      .slab.active { min-height: 260px; }
+      .slab-content { flex-direction: column; text-align: center; }
+      .slab-content img { width: 100%; height: 120px; }
+    }
+
   </style>
 </head>
 <body>
@@ -90,23 +134,11 @@
   <section class="section">
     <div class="glass">
       <h2>Complex Structural Mould Engineering (Our Core Services)</h2>
-      <div class="service-grid">
-        <div class="service-card">
-          <h3>High-Grade Tool Steel Mould Fabrication</h3>
-          <p>We design, simulate, and manufacture heavy-duty, ultra-precise industrial moulds engineered to withstand millions of continuous high-pressure production cycles.</p>
-        </div>
-        <div class="service-card">
-          <h3>Plastic Injection Moulds</h3>
-          <p>High-cavity, flawless-surface tool setups for intricate automotive components and durable consumer products.</p>
-        </div>
-        <div class="service-card">
-          <h3>Rubber & Elastomer Moulding</h3>
-          <p>Heavy-duty compression and injection tooling designed for highly resilient structural sealing systems and technical rubber components.</p>
-        </div>
-        <div class="service-card">
-          <h3>Tyre & Bladder Tooling</h3>
-          <p>Multi-segment, high-complexity tread rings and sidewall moulds engineered for extreme performance safety metrics.</p>
-        </div>
+      <div class="slab-container" data-auto>
+        <div class="slab active"><span class="slab-number">1</span><div class="slab-content"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400" alt=""><div class="slab-text"><h3>High-Grade Tool Steel Mould Fabrication</h3><p>We design, simulate, and manufacture heavy-duty, ultra-precise industrial moulds engineered to withstand millions of continuous high-pressure production cycles.</p></div></div></div>
+        <div class="slab"><span class="slab-number">2</span><div class="slab-content"><img src="https://images.unsplash.com/photo-1537462715879-360eeb61a0bc?w=400" alt=""><div class="slab-text"><h3>Plastic Injection Moulds</h3><p>High-cavity, flawless-surface tool setups for intricate automotive components and durable consumer products.</p></div></div></div>
+        <div class="slab"><span class="slab-number">3</span><div class="slab-content"><img src="https://images.unsplash.com/photo-1563770660941-20978e870e26?w=400" alt=""><div class="slab-text"><h3>Rubber & Elastomer Moulding</h3><p>Heavy-duty compression and injection tooling designed for highly resilient structural sealing systems and technical rubber components.</p></div></div></div>
+        <div class="slab"><span class="slab-number">4</span><div class="slab-content"><img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=400" alt=""><div class="slab-text"><h3>Tyre & Bladder Tooling</h3><p>Multi-segment, high-complexity tread rings and sidewall moulds engineered for extreme performance safety metrics.</p></div></div></div>
       </div>
     </div>
 
@@ -204,5 +236,41 @@
     const links = document.querySelector('.nav-links');
     if (toggle) toggle.addEventListener('click', () => links.classList.toggle('open'));
   </script>
+
+  <script>
+    const toggle = document.querySelector('.nav-toggle');
+    const links = document.querySelector('.nav-links');
+    if (toggle) toggle.addEventListener('click', () => links.classList.toggle('open'));
+
+    document.querySelectorAll('.slab-container[data-auto]').forEach(container => {
+      const slabs = Array.from(container.querySelectorAll('.slab'));
+      let idx = 0;
+      let isPaused = false;
+      let pauseUntil = 0;
+
+      function cycle() {
+        if (isPaused || Date.now() < pauseUntil) return;
+        slabs.forEach(s => s.classList.remove('active'));
+        slabs[idx].classList.add('active');
+        idx = (idx + 1) % slabs.length;
+      }
+      setInterval(cycle, 2800);
+
+      container.addEventListener('pointerenter', () => isPaused = true);
+      container.addEventListener('pointerleave', () => { if (Date.now() >= pauseUntil) isPaused = false; });
+
+      slabs.forEach((slab, i) => {
+        slab.addEventListener('click', () => {
+          slabs.forEach(s => s.classList.remove('active'));
+          slab.classList.add('active');
+          idx = (i + 1) % slabs.length;
+          pauseUntil = Date.now() + 5000;
+          isPaused = true;
+          setTimeout(() => { if (Date.now() >= pauseUntil) isPaused = false; }, 5000);
+        });
+      });
+    });
+  </script>
+
 </body>
 </html>
