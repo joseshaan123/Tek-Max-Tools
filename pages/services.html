@@ -31,45 +31,70 @@
     .hero { text-align: center; padding: 90px 6% 40px; }
     .hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
 
-    .section { padding: 40px 6%; }
-    .section-title { text-align: center; font-size: 1.7rem; margin-bottom: 32px; font-weight: 700; }
+    .section { padding: 50px 6%; }
+    .section-title { text-align: center; font-size: 1.7rem; margin-bottom: 36px; font-weight: 700; }
 
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-      max-width: 1200px;
+    .slab-container {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 12px;
+      max-width: 1100px;
       margin: 0 auto;
+      min-height: 320px;
     }
-    .card {
-      background: rgba(255,255,255,0.75);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255,255,255,0.4);
-      border-radius: 20px;
-      padding: 28px;
-      transition: all 0.4s ease;
+    .slab {
+      flex: 1;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0D2B4A;
+      cursor: pointer;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
       position: relative;
+      min-width: 70px;
     }
-    .card.highlight {
-      transform: translateY(-10px);
+    .slab.active {
+      flex: 5;
       background: rgba(255,255,255,0.95);
-      box-shadow: 0 16px 40px rgba(255, 122, 0, 0.15);
-      border-color: rgba(255, 122, 0, 0.35);
+      box-shadow: 0 12px 32px rgba(255,122,0,0.12);
     }
-    .card.highlight h3 { color: #FF7A00; }
-    .card img {
-      width: 100%;
-      height: 160px;
+    .slab-number { font-size: 2.2rem; opacity: 0.7; }
+    .slab-content {
+      position: absolute;
+      inset: 0;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      opacity: 0;
+      transition: opacity 0.35s;
+    }
+    .slab.active .slab-content { opacity: 1; }
+    .slab.active .slab-number { display: none; }
+    .slab-content img {
+      width: 160px;
+      height: 120px;
       object-fit: cover;
       border-radius: 12px;
-      margin-bottom: 16px;
+      flex-shrink: 0;
     }
-    .card h3 { font-size: 1.25rem; margin-bottom: 10px; color: #0D2B4A; transition: 0.3s; }
-    .card p { color: #4A5568; line-height: 1.7; font-size: 0.95rem; }
+    .slab-text h3 { font-size: 1.3rem; margin-bottom: 8px; color: #FF7A00; }
+    .slab-text p { font-size: 0.92rem; line-height: 1.65; color: #4A5568; }
 
     @media (max-width: 768px) {
-      .cards { grid-template-columns: 1fr; }
-      .card.highlight { transform: translateY(-6px); }
+      .slab-container { flex-direction: column; min-height: auto; gap: 10px; }
+      .slab { min-height: 80px; flex: none; }
+      .slab.active { min-height: 280px; }
+      .slab-content { flex-direction: column; text-align: center; padding: 20px; }
+      .slab-content img { width: 100%; height: 140px; }
     }
 
     .main-corporate-footer { background: #0D2B4A; color: white; padding: 60px 6% 100px; }
@@ -91,7 +116,7 @@
 </head>
 <body>
 
-<nav class="pill-navbar">
+  <nav class="pill-navbar">
     <div class="nav-toggle"><span></span><span></span><span></span></div>
     <div class="nav-links">
       <a href="/">Home</a>
@@ -109,40 +134,40 @@
 
   <section class="section">
     <h2 class="section-title">1. Precision Tooling & Industrial Mould Design</h2>
-    <div class="cards" data-auto>
-      <div class="card"><img src="/images/Plastic Injection Mould.jpg" alt=""><h3>Plastic Injection Moulds</h3><p>We design and manufacture high-performance plastic injection moulds engineered for flawless, high-volume production. Our tooling solutions ensure dimensional accuracy, long life cycles, and consistent part quality.</p></div>
-      <div class="card"><img src="/images/Rubber & Elastomer Moulding.jpg" alt=""><h3>Rubber & Elastomer Moulding</h3><p>Our rubber moulding solutions are built for complex geometries and high durability. We specialize in heavy-duty moulds designed to handle extreme pressure and temperature conditions.</p></div>
-      <div class="card"><img src="/images/Tyre & Bladder Tooling.jpg" alt=""><h3>Tyre & Bladder Tooling</h3><p>We deliver high-precision tyre and bladder moulds sourced through a vetted global network. Our solutions ensure optimal curing performance, tread accuracy, and long-term durability.</p></div>
+    <div class="slab-container" data-auto>
+      <div class="slab active"><span class="slab-number">1</span><div class="slab-content"><img src="/images/Plastic Injection Mould.jpg" alt=""><div class="slab-text"><h3>Plastic Injection Moulds</h3><p>We design and manufacture high-performance plastic injection moulds engineered for flawless, high-volume production. Our tooling solutions ensure dimensional accuracy, long life cycles, and consistent part quality.</p></div></div></div>
+      <div class="slab"><span class="slab-number">2</span><div class="slab-content"><img src="/images/Rubber & Elastomer Moulding.jpg" alt=""><div class="slab-text"><h3>Rubber & Elastomer Moulding</h3><p>Our rubber moulding solutions are built for complex geometries and high durability. We specialize in heavy-duty moulds designed to handle extreme pressure and temperature conditions.</p></div></div></div>
+      <div class="slab"><span class="slab-number">3</span><div class="slab-content"><img src="/images/Tyre & Bladder Tooling.jpg" alt=""><div class="slab-text"><h3>Tyre & Bladder Tooling</h3><p>We deliver high-precision tyre and bladder moulds sourced through a vetted global network. Our solutions ensure optimal curing performance, tread accuracy, and long-term durability.</p></div></div></div>
     </div>
   </section>
 
   <section class="section">
     <h2 class="section-title">2. Automotive OEM Project Management</h2>
-    <div class="cards" data-auto>
-      <div class="card"><img src="/images/New Model Development Automotive.jpg" alt=""><h3>New Model Development</h3><p>We provide complete engineering and tooling support for new vehicle models, transforming concepts into fully operational production lines with precision and reliability.</p></div>
-      <div class="card"><img src="/images/International Project Transfers.jpg" alt=""><h3>International Project Transfers</h3><p>We manage the relocation of manufacturing systems and tooling across countries, ensuring seamless transitions with minimal downtime and full operational continuity.</p></div>
+    <div class="slab-container" data-auto>
+      <div class="slab active"><span class="slab-number">1</span><div class="slab-content"><img src="/images/New Model Development Automotive.jpg" alt=""><div class="slab-text"><h3>New Model Development</h3><p>We provide complete engineering and tooling support for new vehicle models, transforming concepts into fully operational production lines with precision and reliability.</p></div></div></div>
+      <div class="slab"><span class="slab-number">2</span><div class="slab-content"><img src="/images/International Project Transfers.jpg" alt=""><div class="slab-text"><h3>International Project Transfers</h3><p>We manage the relocation of manufacturing systems and tooling across countries, ensuring seamless transitions with minimal downtime and full operational continuity.</p></div></div></div>
     </div>
   </section>
 
   <section class="section">
     <h2 class="section-title">3. Engineering Support & Agricultural Solutions</h2>
-    <div class="cards" data-auto>
-      <div class="card"><img src="/images/Mould Repair & Optimization.jpg" alt=""><h3>Mould Repair & Optimization</h3><p>Our expert engineering team delivers rapid repair, correction, and optimization services for existing moulds, ensuring minimal downtime and maximum performance.</p></div>
-      <div class="card"><img src="/images/Agricultural Machinery Development.jpg" alt=""><h3>Agricultural Machinery Development</h3><p>We design and develop specialized agricultural machinery tailored to modern farming needs, ensuring efficiency, durability, and enhanced field performance.</p></div>
-      <div class="card"><img src="/images/Macerators & Spare Parts Supply.jpg" alt=""><h3>Macerators & Spare Parts Supply</h3><p>We supply high-performance macerators and precision-engineered spare parts, ensuring smooth operation, reduced blockages, and reliable long-term usage.</p></div>
+    <div class="slab-container" data-auto>
+      <div class="slab active"><span class="slab-number">1</span><div class="slab-content"><img src="/images/Mould Repair & Optimization.jpg" alt=""><div class="slab-text"><h3>Mould Repair & Optimization</h3><p>Our expert engineering team delivers rapid repair, correction, and optimization services for existing moulds, ensuring minimal downtime and maximum performance.</p></div></div></div>
+      <div class="slab"><span class="slab-number">2</span><div class="slab-content"><img src="/images/Agricultural Machinery Development.jpg" alt=""><div class="slab-text"><h3>Agricultural Machinery Development</h3><p>We design and develop specialized agricultural machinery tailored to modern farming needs, ensuring efficiency, durability, and enhanced field performance.</p></div></div></div>
+      <div class="slab"><span class="slab-number">3</span><div class="slab-content"><img src="/images/Macerators & Spare Parts Supply.jpg" alt=""><div class="slab-text"><h3>Macerators & Spare Parts Supply</h3><p>We supply high-performance macerators and precision-engineered spare parts, ensuring smooth operation, reduced blockages, and reliable long-term usage.</p></div></div></div>
     </div>
   </section>
 
   <section class="section">
     <h2 class="section-title">4. Advanced Agricultural Engineering Solutions</h2>
-    <div class="cards" data-auto>
-      <div class="card"><img src="/images/Bespoke Agricultural Machinery Development.jpg" alt=""><h3>Bespoke Agricultural Machinery Development</h3><p>We design and develop specialized agricultural machinery tailored to modern farming needs, ensuring efficiency, durability, and long-term performance in demanding field conditions.</p></div>
-      <div class="card"><img src="/images/High-Performance Macerators & Distributors.jpg" alt=""><h3>High-Performance Macerators & Distributors</h3><p>Our tool-steel maceration systems are engineered for smooth material processing, preventing blockages and ensuring consistent, even distribution across agricultural fields.</p></div>
-      <div class="card"><img src="/images/Component & Spare Parts Sourcing.jpg" alt=""><h3>Component & Spare Parts Sourcing</h3><p>We supply high-quality, custom-fabricated components globally, manufactured according to exact client specifications, ensuring reliability and performance.</p></div>
+    <div class="slab-container" data-auto>
+      <div class="slab active"><span class="slab-number">1</span><div class="slab-content"><img src="/images/Bespoke Agricultural Machinery Development.jpg" alt=""><div class="slab-text"><h3>Bespoke Agricultural Machinery Development</h3><p>We design and develop specialized agricultural machinery tailored to modern farming needs, ensuring efficiency, durability, and long-term performance in demanding field conditions.</p></div></div></div>
+      <div class="slab"><span class="slab-number">2</span><div class="slab-content"><img src="/images/High-Performance Macerators & Distributors.jpg" alt=""><div class="slab-text"><h3>High-Performance Macerators & Distributors</h3><p>Our tool-steel maceration systems are engineered for smooth material processing, preventing blockages and ensuring consistent, even distribution across agricultural fields.</p></div></div></div>
+      <div class="slab"><span class="slab-number">3</span><div class="slab-content"><img src="/images/Component & Spare Parts Sourcing.jpg" alt=""><div class="slab-text"><h3>Component & Spare Parts Sourcing</h3><p>We supply high-quality, custom-fabricated components globally, manufactured according to exact client specifications, ensuring reliability and performance.</p></div></div></div>
     </div>
   </section>
 
-<footer class="main-corporate-footer">
+      <footer class="main-corporate-footer">
   <div class="footer-grid-container">
     
     <div class="footer-column brand-column">
@@ -219,34 +244,33 @@
     <p>@ 2026 TekMax Tools.All Rights Reserved</p>
   </div>
 </footer>
-
   <script>
     const toggle = document.querySelector('.nav-toggle');
     const links = document.querySelector('.nav-links');
     if (toggle) toggle.addEventListener('click', () => links.classList.toggle('open'));
 
-    document.querySelectorAll('.cards[data-auto]').forEach(container => {
-      const cards = Array.from(container.querySelectorAll('.card'));
+    document.querySelectorAll('.slab-container[data-auto]').forEach(container => {
+      const slabs = Array.from(container.querySelectorAll('.slab'));
       let idx = 0;
       let isPaused = false;
       let pauseUntil = 0;
 
-      function highlight() {
+      function cycle() {
         if (isPaused || Date.now() < pauseUntil) return;
-        cards.forEach(c => c.classList.remove('highlight'));
-        cards[idx].classList.add('highlight');
-        idx = (idx + 1) % cards.length;
+        slabs.forEach(s => s.classList.remove('active'));
+        slabs[idx].classList.add('active');
+        idx = (idx + 1) % slabs.length;
       }
-      setInterval(highlight, 2500);
-      highlight();
+      setInterval(cycle, 2800);
 
       container.addEventListener('pointerenter', () => isPaused = true);
       container.addEventListener('pointerleave', () => { if (Date.now() >= pauseUntil) isPaused = false; });
 
-      cards.forEach(card => {
-        card.addEventListener('click', () => {
-          cards.forEach(c => c.classList.remove('highlight'));
-          card.classList.add('highlight');
+      slabs.forEach((slab, i) => {
+        slab.addEventListener('click', () => {
+          slabs.forEach(s => s.classList.remove('active'));
+          slab.classList.add('active');
+          idx = (i + 1) % slabs.length;
           pauseUntil = Date.now() + 5000;
           isPaused = true;
           setTimeout(() => { if (Date.now() >= pauseUntil) isPaused = false; }, 5000);
