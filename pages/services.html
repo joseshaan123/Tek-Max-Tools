@@ -238,32 +238,32 @@
     if (toggle) toggle.addEventListener('click', () => links.classList.toggle('open'));
 
     document.querySelectorAll('.slab-container[data-auto]').forEach(container => {
-      const slabs = container.querySelectorAll('.slab');
+      const slabs = Array.from(container.querySelectorAll('.slab'));
       let idx = 0;
-      let paused = false;
-      let clickTimeout = null;
+      let isHovering = false;
+      let clickPauseUntil = 0;
 
       function cycle() {
-        if (paused) return;
+        const now = Date.now();
+        if (isHovering || now < clickPauseUntil) return;
         slabs.forEach(s => s.classList.remove('active'));
         slabs[idx].classList.add('active');
         idx = (idx + 1) % slabs.length;
       }
-      const interval = setInterval(cycle, 2800);
+      setInterval(cycle, 2800);
 
-      container.addEventListener('mouseenter', () => { paused = true; });
-      container.addEventListener('mouseleave', () => { 
-        if (!clickTimeout) paused = false; 
-      });
+      container.addEventListener('mouseenter', () => { isHovering = true; });
+      container.addEventListener('mouseleave', () => { isHovering = false; });
 
-      slabs.forEach(slab => {
-        slab.addEventListener('click', () => {
-          paused = true;
-          if (clickTimeout) clearTimeout(clickTimeout);
-          clickTimeout = setTimeout(() => {
-            paused = false;
-            clickTimeout = null;
-          }, 10000);
+      slabs.forEach((slab, i) => {
+        slab.addEventListener('click', (e) => {
+          e.stopPropagation();
+          // Immediately show the clicked one
+          slabs.forEach(s => s.classList.remove('active'));
+          slab.classList.add('active');
+          idx = (i + 1) % slabs.length;
+          // Pause auto for 5 seconds
+          clickPauseUntil = Date.now() + 5000;
         });
       });
     });
