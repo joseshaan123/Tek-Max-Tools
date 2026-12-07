@@ -64,6 +64,8 @@
       .slab-container { flex-direction: column; height: auto; gap: 10px; }
       .slab { min-height: 70px; flex: none; }
       .slab.active { min-height: 240px; }
+      .slab-content h3 { color: #FF7A00 !important; }
+      .slab-content p { color: white !important; }
       .slab-content { 
         flex-direction: column; 
         text-align: center; 
@@ -135,6 +137,16 @@
     }
     .slab-content div { flex: 1; }
 
+  
+    @media (max-width: 768px) {
+      .footer-grid-container { text-align: center; }
+      .footer-column-heading { text-align: center; }
+      .social-icon-row { justify-content: center; }
+    }
+  
+    @media (max-width: 768px) {
+      .pill-navbar { bottom: 30px; }
+    }
   </style>
 </head>
 <body>
