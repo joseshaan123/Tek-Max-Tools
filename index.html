@@ -89,14 +89,30 @@
     }
     .cta:hover { background: #0D2B4A; }
 
-    .hero-img {
+    /* Hero Slider */
+    .hero-slider {
+      position: relative;
       flex: 1;
       height: 65vh;
-      min-height: 300px;
+      min-height: 320px;
       border-radius: 28px;
       overflow: hidden;
     }
-    .hero-img img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-slider img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      animation: heroFade 12s infinite;
+    }
+    .hero-slider img:nth-child(1) { animation-delay: 0s; }
+    .hero-slider img:nth-child(2) { animation-delay: 4s; }
+    .hero-slider img:nth-child(3) { animation-delay: 8s; }
+    @keyframes heroFade {
+      0%, 30% { opacity: 1; }
+      33%, 100% { opacity: 0; }
+    }
 
     section { padding: 90px 6%; }
     .section-title {
@@ -238,8 +254,10 @@
       <p class="reveal-left">Trusted since 2012. We design, manufacture, and deliver high-precision tooling systems — plastic injection moulds, rubber moulds, specialized tire and bladder moulds, and bespoke machinery for heavy industries. Tier-1 partner to Volkswagen, Skoda, Force Motors, and General Motors.</p>
       <a href="#services" class="cta reveal-up">Explore Solutions</a>
     </div>
-    <div class="hero-img glass reveal-right">
+    <div class="hero-slider glass reveal-right">
       <img src="/images/home sec1 img1.jpg" alt="TEK MAX Tools">
+      <img src="/images/home sec 1 img 2.jpg" alt="TEK MAX Tools">
+      <img src="/images/home sec1 img 3.jpg" alt="TEK MAX Tools">
     </div>
   </section>
 
@@ -286,19 +304,24 @@
     <h2 class="section-title reveal-right">Why Choose Us?</h2>
     <div class="cards">
       <div class="card glass why-card reveal-up" style="transition-delay: 0.1s;">
-        <img src="/images/home sec 3 img1.png" style="width:100%; height:160px; object-fit:cover; border-radius:12px; margin-bottom:16px;" alt="">
-        <h3>Precision Engineering</h3>
-        <p>High-accuracy tooling and mould systems built for demanding industrial applications.</p>
+        <div style="height:140px; background:url('/images/home sec5 img1.png') center/cover; border-radius:12px; margin-bottom:16px;"></div>
+        <h3>1 | Active Since 2012</h3>
+        <p>Over a decade of proven expertise in handling complex industrial engineering projects and new model developments.</p>
       </div>
-      <div class="card glass why-card reveal-up" style="transition-delay: 0.25s;">
-        <img src="/images/home sec3 img 2.png" style="width:100%; height:160px; object-fit:cover; border-radius:12px; margin-bottom:16px;" alt="">
-        <h3>Global Delivery</h3>
-        <p>Reliable supply chain and on-time delivery across international markets.</p>
+      <div class="card glass why-card reveal-up" style="transition-delay: 0.2s;">
+        <div style="height:140px; background:url('/images/home sec5 img2.jpg') center/cover; border-radius:12px; margin-bottom:16px;"></div>
+        <h3>2 | On-Demand Technical Team</h3>
+        <p>Ready to execute quick repairs, precise mould corrections, and urgent technical modifications based on exact customer specifications.</p>
+      </div>
+      <div class="card glass why-card reveal-up" style="transition-delay: 0.3s;">
+        <div style="height:140px; background:url('/images/home sec5 img3.jpg') center/cover; border-radius:12px; margin-bottom:16px;"></div>
+        <h3>3 | Competitive Sourcing & Pricing</h3>
+        <p>Our seasoned design team optimizes blueprints to source materials globally, passing maximum value and cost savings to our clients.</p>
       </div>
       <div class="card glass why-card reveal-up" style="transition-delay: 0.4s;">
-        <img src="/images/home sec3 img 3.png" style="width:100%; height:160px; object-fit:cover; border-radius:12px; margin-bottom:16px;" alt="">
-        <h3>Technical Support</h3>
-        <p>Dedicated team for modifications, repairs, and ongoing technical assistance.</p>
+        <div style="height:140px; background:url('/images/home sec5 img4.jpg') center/cover; border-radius:12px; margin-bottom:16px;"></div>
+        <h3>4 | Trusted Tier-1 OEM Vendor</h3>
+        <p>Established supplier to global automotive OEMs including Volkswagen, Skoda, Force Motors, and General Motors.</p>
       </div>
     </div>
   </section>
