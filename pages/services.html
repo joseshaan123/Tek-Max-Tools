@@ -63,9 +63,30 @@
     @media (max-width: 768px) {
       .slab-container { flex-direction: column; height: auto; gap: 10px; }
       .slab { min-height: 70px; flex: none; }
-      .slab.active { min-height: 220px; }
-      .slab-content { flex-direction: column; text-align: center; }
-      .slab-content img { width: 100%; height: 120px; margin-bottom: 8px; }
+      .slab.active { min-height: 240px; }
+      .slab-content { 
+        flex-direction: column; 
+        text-align: center; 
+        align-items: center;
+        justify-content: center;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+      }
+      .slab-content::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: inherit;
+        filter: brightness(0.5);
+        z-index: 0;
+        border-radius: 16px;
+      }
+      .slab-content > * { position: relative; z-index: 1; }
+      .slab-content img { display: none; }
+      .slab.active .slab-content { 
+        background-image: var(--bg);
+      }
     }
     .slab.active {
       flex: 4;
@@ -285,6 +306,14 @@
           }, 5000);
         });
       });
+    });
+
+    // Set background images for mobile
+    document.querySelectorAll('.slab-content img').forEach(img => {
+      const parent = img.parentElement;
+      if (parent) {
+        parent.style.setProperty('--bg', `url('${img.src}')`);
+      }
     });
   </script>
 </body>
