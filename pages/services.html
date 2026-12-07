@@ -1,988 +1,158 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
- <link rel="icon" type="image/png" href="/images/icontekmax.png">
-<title>Our Services - Tek Max Tools</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services | TEK MAX Tools</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Montserrat', sans-serif; background: #f8f9fb; color: #0D2B4A; }
 
-<style>
-
-/* ===== GENERAL ===== */
-body {
-    margin: 0;
-    font-family: 'Segoe UI', sans-serif;
-    background: #f5f7f9;
-    color: #333;
-    box-sizing: border-box;
-   
-}
-
-@font-face {
-    font-family: "Mont";
-    src: url("/fonts/Montserrat-VariableFont_wght.ttf");
-}
-h1 {
-    text-align: center;
-    font-size: 42px;
-    margin-top: 20px;
-    font-weight: 400;
-    color: #2f6f8f;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.15);
-    font-family: "Mont";
-}
-
-.section {
-     width: 100%;
-    
-    
-     
-     margin-bottom: 60px;
-     
-}
-.section-title {
-    font-size: 26px;
-    margin-bottom: 30px;
-    color: #1e4f66;
-    text-shadow: 0 2px 3px rgba(0,0,0,0.1);
-    font-family: "Mont";
-    margin-left: 20px;
-}
-   
-
-
-.section-embedded-header {
-   position:relative;
-   width: 100%;
-   display: flex;
-   justify-content: flex-end;
-   padding-right: 0px;
-  top: 0px;        /* Distance from the very top of the hero section */
-  right: 0px;      /* Distance from the very right edge of the page window */
-  z-index: 100;      /* Keeps the logo safely layered above the sliding filmstrip images */
-}
-
-/* White background card wrapper for the brand identity */
-.header-logo-container {
-
-  width: 200px;
-  height: auto;
-
-  padding-right: 40px;
- 
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.header-logo-img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-/* Elegant micro-hover interactives */
-.header-logo-container:hover {
-  transform: translateY(-3px);
- 
-}
-
-/* Responsive constraints for screens like phones or small viewports */
-@media (max-width: 600px) {
-  .section-embedded-header {
-     position:relative;
-   width: 100%;
-   display: flex;
-   justify-content: center;
-   padding-right: 0px;
-  top: 0px;        /* Distance from the very top of the hero section */
-  right: 0px;      /* Distance from the very right edge of the page window */
-  z-index: 100;      /* Keeps the logo safely layered above the sliding filmstrip images */
-  }
-  .header-logo-container {
-    width: 120px;
-    padding: 8px 10px;
-  }
-
-}
-
-/* ===== ACCORDION ===== */
-.accordion {
-    display: flex;
-    flex-direction: column;
-   margin-left: 50px;
-   justify-self: center;
-  margin-right: 50px;
-    
-   
-}
-
-.accordion-item {
-    background: #2f6f8f;
-    border: white 1px solid;
-    overflow: hidden;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-    transition: 0.3s;
-    max-width: 900px;
-    min-width: 300px;
-}
-
-.accordion-header {
-    padding: 20px;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 20px;
-    color: white;
-    font-family: "Mont";
-}
-
-.accordion-header:hover {
-    background: #2a5f7a;
-}
-
-.arrow {
-    display: flex;
-    align-items: center;
-    transition: transform 0.3s ease;
-}
-
-.arrow img,
-.arrow svg {
-    width: 30px;
-    height: 30px;
-}
-
-/* Rotate when open */
-.accordion-item.active .arrow {
-    transform: rotate(180deg);
-}
-/* ===== CONTENT ===== */
-.accordion-content {
-    max-height: 0;
-    overflow: hidden;
-    background: white;
-    transition: max-height 0.4s ease;
-
-}
-
-.content-inner {
-    padding: 20px;
-    display: flex;
-    gap: 20px;
-}
-
-.text {
-    flex: 1;
-    font-family: "Mont";
-}
-
-.text h3 {
-    margin-top: 0;
-    color: #2f6f8f;
-    font-family: "Mont";
-}
-
-.text p {
-    line-height: 1.6;
-    font-family: "Mont";
-}
-
-/* IMAGE PLACEHOLDER */
-.image-placeholder {
-    width: 200px;
-    height: 140px;
-    background: #ddd;
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #666;
-    font-size: 14px;
-}
-  .pill-navbar {
-    position: fixed;
-    bottom: 30px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #FFFFFF;
-    border: 4px solid #236B8E;
-    padding: 4px;
-    border-radius: 30px;
-    display: flex;
-    align-items: center;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-    z-index: 9999;
-  }
-
-  .nav-link {
-    color: #236B8E;
-    font-weight: 600;
-    font-size: 15px;
-    padding: 8px 20px;
-    border-radius: 20px;
-    text-decoration: none;
-    transition: all 0.2s;
-  }
-
-  .nav-link.active {
-    background-color: #236B8E;
-    color: #FFFFFF;
-    padding: 8px 24px;
-  }
-/* ===== RESPONSIVE ===== */
-@media(max-width: 768px) {
-    .content-inner {
-        flex-direction: column;
+    .pill-navbar {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: rgba(255,255,255,0.85); backdrop-filter: blur(24px);
+      border: 1px solid rgba(13, 43, 74, 0.12); border-radius: 50px; padding: 6px;
+      display: flex; flex-wrap: wrap; justify-content: center; z-index: 1000;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1); max-width: 95vw;
+    }
+    .pill-navbar a { padding: 10px 18px; text-decoration: none; color: #0D2B4A; font-weight: 500; border-radius: 40px; transition: 0.2s; }
+    .pill-navbar a.active, .pill-navbar a:hover { background: #0D2B4A; color: #FF7A00; }
+    .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 10px; background: rgba(255,255,255,0.9); border-radius: 12px; border: 1px solid rgba(13,43,74,0.1); }
+    .nav-toggle span { width: 22px; height: 2px; background: #0D2B4A; border-radius: 2px; transition: 0.3s; }
+    .nav-links { display: flex; gap: 4px; }
+    @media (max-width: 768px) {
+      .nav-toggle { display: flex; }
+      .nav-links { display: none; position: absolute; bottom: 70px; left: 50%; transform: translateX(-50%); flex-direction: column; background: rgba(255,255,255,0.95); backdrop-filter: blur(16px); border-radius: 16px; padding: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.15); min-width: 180px; text-align: center; }
+      .nav-links.open { display: flex; }
+      .pill-navbar { padding: 8px; }
     }
 
-    .image-placeholder {
-        width: 100%;
+    .hero { text-align: center; padding: 100px 6% 60px; }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; margin-bottom: 16px; }
+    .section { padding: 60px 6%; }
+    .section-title { font-size: 1.8rem; font-weight: 700; margin-bottom: 40px; color: #0D2B4A; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; max-width: 1200px; margin: 0 auto; }
+    .card {
+      background: rgba(255,255,255,0.75); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.4); border-radius: 20px;
+      padding: 28px; transition: all 0.5s ease; position: relative;
     }
-}
-.image-placeholder img {
-    width: 200px;        /* fixed width */
-    height: 140px;       /* fixed height */
-
-    object-fit: cover;   /* THIS IS THE MAGIC */
-    border-radius: 6px;
-
-    display: block;
-}
-
-@media(max-width:1024px){
-    .section-embedded-header {
-  position:relative;
-   width: 100%;
-   display: flex;
-   justify-content: flex-end;
-   padding-right: 0px;
-  top: 0px;        /* Distance from the very top of the hero section */
-  right: 0px;      /* Distance from the very right edge of the page window */
-  z-index: 100;      /* Keeps the logo safely layered above the sliding filmstrip images */
-}
-
-
-.header-logo-container {
-
-  width: 200px;
-  height: auto;
-
-  padding-right: 40px;
- 
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-}
-
-
-@media(max-width:900px){
-    .section-embedded-header {
-  position:relative;
-   width: 100%;
-   display: flex;
-   justify-content: center;
-   padding-right: 0px;
-  top: 0px;        /* Distance from the very top of the hero section */
-  right: 0px;      /* Distance from the very right edge of the page window */
-  z-index: 100;      /* Keeps the logo safely layered above the sliding filmstrip images */
-}
-
-
-.header-logo-container {
-
-  width: 200px;
-  height: auto;
-
-  padding-right: 40px;
- 
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-}
-
-/* Active State Styling */
-.nav-link.active {
-    background-color: #236B8E !important;
-    color: #FFFFFF !important;
-    padding: 8px 24px; /* Maintain consistent pill shape */
-}
-
-/* Ensure mobile links look correct when active inside the column */
-@media (max-width: 720px) {
-    .pill-navbar.active .nav-link.active {
-        width: 100%;
-        text-align: center;
-        border-radius: 10px;
+    .card.highlight {
+      transform: translateY(-8px);
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(22px);
+      box-shadow: 0 12px 40px rgba(255, 122, 0, 0.15);
+      border-color: rgba(255, 122, 0, 0.4);
     }
-}
+    .card.highlight h3 { color: #FF7A00; }
+    .card h3 { font-size: 1.25rem; margin-bottom: 12px; color: #0D2B4A; transition: 0.3s; }
+    .card p { color: #4A5568; line-height: 1.7; font-size: 0.95rem; }
 
-
-/* Mobile Responsiveness */
-@media (max-width: 720px) {
-    .menu-icon { display: block; }
-    .pill-navbar { 
-        display: none; 
-        bottom: 100px; 
-        flex-direction: column; 
-        border-radius: 20px;
-        width: 200px;
-        padding: 15px;
-    }
-    .pill-navbar.active {
-        display: flex;
-        animation: slideUp 0.3s ease-out;
-    }
-}
-   
-
-        /* Horizontal SVG Alignment Matrix */
-.social-icon-row {
-  display: flex;
-  align-items: center;
-  gap: 24px; /* Perfectly balances horizontal spacing */
-  padding: 10px 0;
-  justify-content: center;
-  margin-bottom: 50px;
-}
-
-.social-link-item {
-  color: #ffffff; /* Sets the default outline stroke colors directly to white */
-  display: inline-block;
-  transition: transform 0.25s ease, color 0.25s ease;
-}
-
-.social-link-item svg {
-  width: 50px;  /* Clean executive structural size display */
-  height: 50px;
-  display: block;
-}
-
-/* Elegant micro-interaction when hovering */
-.social-link-item:hover {
-  transform: translateY(-3px);
-  color: #f1f5f9; /* Subtle change on hover while staying premium white */
-}
-
-/* ==========================================================================
-   PRODUCTION RE-ENGINEERED CORPORATE FIVE-COLUMN FOOTER SYSTEM
-   ========================================================================== */
-.main-corporate-footer {
-  background-color: #1c638d;
-  /* Changed padding: removed the bottom 20px padding so the text can truly touch the edge */
-  padding: 20px; 
-  width: 100%;
-  box-sizing: border-box;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  color: #ffffff;
-  
-  /* FORCE FOOTER TO BE A VERTICAL FLEXBOX */
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  min-height: 350px; /* Gives the footer enough body depth to push down against */
-}
-
-/* Master alignment container utilizing modern CSS Grid */
-.footer-grid-container {
-  max-width: 1250px;
-  margin: 0 auto;
-  display: grid;
-  /* Balanced layout distribution split across five functional spaces */
-  grid-template-columns: 2.5fr 1.5fr 1.5fr 3.5fr 2fr;
-  gap: 40px;
-  align-items: flex-start;
-
-}
-
-.footer-column {
-  display: flex;
-  flex-direction: column;
-}
-
-/* Base Headings Layout Formatting */
-.footer-column-heading {
-  font-size: 1.4rem;
-  font-weight: 500;
-  color: #ffffff;
-  margin: 0 0 20px 0;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-  text-align: center;
-}
-
-/* Logo container matching white background layout bounding box */
-.logo-white-block {
- 
- 
-  display: flex;
- width: 300px;
-  height: 200px;
-  align-items: center;
-  justify-self: center;
-
-}
-
-.brand-logo-img {
-  width: 100%;
-  height: auto;
-  display: block;
-  justify-self: center;
-}
-
-/* Lists and Links Reset Mechanics */
-.footer-links-list, 
-.footer-services-static-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
-/* Interactive Navigation Link Items styling */
-.footer-links-list a {
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 1.15rem;
-  font-weight: 400;
-  opacity: 0.85;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  display: inline-block;
-}
-
-.footer-links-list a:hover {
-  opacity: 1;
-  transform: translateX(3px);
-}
-
-/* Service Registry Column Styling */
-.footer-services-static-list li {
-  font-size: 1.05rem;
-  line-height: 1.45;
-  font-weight: 300;
-  opacity: 0.9;
-  position: relative;
-}
-
-/* Horizontal Social Media Layout Block */
-.social-icon-row {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin-top: 5px;
-}
-
-.social-link-item {
-  color: #ffffff;
-  display: inline-block;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-  opacity: 0.9;
-}
-
-.social-link-item svg {
-  width: 26px;
-  height: 26px;
-  display: block;
-}
-
-.social-link-item:hover {
-  transform: translateY(-3px);
-  opacity: 1;
-}
-.finalp{
-  display: flex;
-  justify-content: center;
-  align-items: center; /* Centered cleanly inside its baseline box */
-  font-size: 1.3rem;
-  text-align: center;
-  margin-bottom: 0;
-  height: 60px; /* Slightly tightened height for a cleaner corporate layout */
-  
-  /* THE MAGIC KEY: Pushes the element cleanly to the absolute bottom of the footer container */
-  margin-top: auto; 
-  
-  width: 100%;
-  background-color: rgba(0, 0, 0, 0.15); /* Optional: dynamic micro-shading band across the absolute bottom edge */
-}
-/* Responsive Adaptive Viewport Adjustments */
-@media (max-width: 1024px) {
-  .footer-grid-container {
-    grid-template-columns: 1fr 1fr;
-    gap: 40px 20px;
-    
-  }
-  .brand-column {
-    grid-column: span 2;
-    margin-bottom: 10px;
-  }
-}
-
-@media (max-width: 600px) {
-  .main-corporate-footer {
-    padding: 40px 40px;
-  }
-  .footer-grid-container {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-  .brand-column {
-    grid-column: span 1;
-  }
-
-  .logo-white-block {
- 
- 
-  display: flex;
- width: 300px;
-  height: 200px;
-  align-items: center;
-  justify-items: center;
-
-}
-}
-
-
-
-/* --- Hamburger Icon --- */
-.menu-icon { 
-    display: none; 
-    position: fixed; 
-    bottom: 30px; 
-    left: 50%; 
-    transform: translateX(-50%); 
-    z-index: 10000; 
-    cursor: pointer; 
-    background: #236B8E; 
-    padding: 15px; 
-    border-radius: 50%; 
-    box-shadow: 0 5px 15px rgba(0,0,0,0.3); 
-}
-.menu-icon span { display: block; width: 25px; height: 3px; background: white; margin: 5px 0; }
-
-@media (max-width: 720px) {
-    .menu-icon { display: block; }
-    .pill-navbar { 
-        display: none; 
-        bottom: 100px; 
-        flex-direction: column; 
-        border-radius: 20px;
-        width: 200px;
-        padding: 15px;
-    }
-    .pill-navbar.active {
-        display: flex;
-        animation: slideUp 0.3s ease-out;
-    }
-}
-
-/* CONTAINER FIXED POSITION */
-.social-container {
-  position: fixed;
-  bottom: 25px;
-  right: 20px;
-  z-index: 9999;
-}
-
-/* MAIN BUTTON */
-.social-toggle {
-  width: 65px;
-  height: 65px;
-  border-radius: 50%;
-  background: #000;
-  color: #fff;
-  font-size: 32px;
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-  transition: 0.3s ease;
-}
-
-/* ROTATE WHEN ACTIVE */
-.social-toggle.active {
-  transform: rotate(45deg);
-}
-
-/* MENU */
-.social-menu {
-  position: absolute;
-  bottom: 80px;
-  right: -10px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-
-  padding: 15px;
-  border-radius: 20px;
-  background: rgba(0, 0, 0, 0.5); /* 50% black */
-
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(20px);
-  transition: all 0.3s ease;
-}
-
-/* SHOW MENU */
-.social-menu.active {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
-}
-
-/* ICON BUTTONS */
-/* ICON BUTTONS */
-.social-item {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background: transparent; /* IMPORTANT: remove color blending */
-  transition: 0.3s;
-}
-
-/* ICON WRAPPER (controls size) */
-.icon-wrapper {
-  width: 38px;   /*  change this to scale icons */
-  height: 38px;
-}
-
-/* SVG scaling */
-.icon-wrapper svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-
-
-
-
-/* HOVER EFFECT */
-.social-item:hover {
-  transform: scale(1.15);
-}
-
-.icon-wrapper svg {
-  display: block;
-}
-
-
-
-/* RESPONSIVE (optional tweak) */
-@media (max-width: 600px) {
-  .social-toggle {
-    width: 55px;
-    height: 55px;
-    font-size: 26px;
-  }
-
-  .social-item {
-    width: 45px;
-    height: 45px;
-  }
-}
-
-
-#whatsapp{
- color: #138808;
-}
-
-.social-icons a i.fa-whatsapp {
-  color: #138808 !important; /* Blue */
-}
-
-
-
-
-
-
-
-</style>
+    .main-corporate-footer { background: #0D2B4A; color: white; padding: 60px 6% 100px; }
+    .footer-grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; text-align: left; }
+    .footer-column-heading { color: #FF7A00; margin-bottom: 16px; }
+    .footer-links-list, .footer-services-static-list { list-style: none; }
+    .footer-links-list li, .footer-services-static-list li { margin-bottom: 18px; }
+    .footer-links-list a { color: white; text-decoration: none; }
+    .footer-links-list a:hover { color: #FF7A00; }
+    .social-icon-row { display: flex; gap: 16px; margin-top: 12px; }
+    .social-link-item { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.3); border-radius: 50%; color: white; }
+    .social-link-item svg { width: 20px; height: 20px; }
+    .social-link-item:hover { background: #FF7A00; border-color: #FF7A00; }
+    .finalp { text-align: center; margin-top: 40px; opacity: 0.7; }
+    .brand-logo-img { height: 50px; width: auto; }
+    .logo-white-block { background: white; padding: 10px 16px; border-radius: 10px; display: inline-block; }
+  </style>
 </head>
-
 <body>
-     <header class="section-embedded-header">
-      <a href="/" class="header-logo-link" aria-label="Go to Homepage">
-        <div class="header-logo-container">
-          <img src="/images/tekmaxlogo-removebg-preview.png" alt="TEK MAX Tools Logo" class="header-logo-img">
-        </div>
-      </a>
-    </header>
 
-
-<h1>Our Services</h1>
-
-<!-- ================= SECTION 1 ================= -->
-<div class="section">
-    <div class="section-title">1. Precision Tooling & Industrial Mould Design</div>
-
-    <div class="accordion">
-
-        <div class="accordion-item">
-            <div class="accordion-header">
-                Plastic Injection Moulds
-                <span class="arrow">
-                    <img src="/svg/Chevron_Down.svg" alt="arrow">
-                </span>
-            </div>
-            <div class="accordion-content">
-                <div class="content-inner">
-                    <div class="text">
-                        <h3>Plastic Injection Moulds</h3>
-                        <p>
-                        We design and manufacture high-performance plastic injection moulds engineered for flawless,
-                        high-volume production. Our tooling solutions ensure dimensional accuracy, long lifecycle,
-                        and consistent output across millions of cycles in demanding industrial environments.
-                        </p>
-                    </div>
-                    <div class="image-placeholder">
-                        <img src="/images/Plastic Injection Mould.jpg" alt="">
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="accordion-item">
-            <div class="accordion-header">
-                Rubber & Elastomer Moulding
-                <span class="arrow"><img src="/svg/Chevron_Down.svg" alt="arrow"></span>
-            </div>
-            <div class="accordion-content">
-                <div class="content-inner">
-                    <div class="text">
-                        <h3>Rubber & Elastomer Moulding</h3>
-                        <p>
-                        Our rubber moulding solutions are built for complex geometries and high durability.
-                        We specialize in heavy-duty moulds designed to handle extreme pressure and temperature
-                        conditions while maintaining precision and consistency.
-                        </p>
-                    </div>
-                    <div class="image-placeholder">
-                        <img src="/images/Rubber & Elastomer Moulding.jpg" alt="">
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="accordion-item">
-            <div class="accordion-header">
-                Tyre & Bladder Tooling
-                <span class="arrow"><img src="/svg/Chevron_Down.svg" alt="arrow"></span>
-            </div>
-            <div class="accordion-content">
-                <div class="content-inner">
-                    <div class="text">
-                        <h3>Tyre & Bladder Tooling</h3>
-                        <p>
-                        We deliver high-precision tyre and bladder moulds sourced through a vetted global network.
-                        Our solutions ensure optimal curing performance, tread accuracy, and long-term durability
-                        across high-demand production cycles.
-                        </p>
-                    </div>
-                    <div class="image-placeholder"><img src="/images/Tyre & Bladder Tooling.jpg" alt=""></div>
-                </div>
-            </div>
-        </div>
-        
-
+  <nav class="pill-navbar">
+    <div class="nav-toggle"><span></span><span></span><span></span></div>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/pages/aboutus.html">About Us</a>
+      <a href="/pages/services.html" class="active">Services</a>
+      <a href="/pages/india.html">India</a>
+      <a href="/pages/ireland.html">Ireland</a>
+      <a href="/pages/contactus.html">Contact</a>
     </div>
-</div>
+  </nav>
 
-<!-- ================= SECTION 2 ================= -->
-<div class="section">
-    <div class="section-title">2. Automotive OEM Project Management</div>
+  <section class="hero">
+    <h1>Our Services</h1>
+  </section>
 
-    <div class="accordion">
-
-        <div class="accordion-item">
-            <div class="accordion-header">
-                New Model Development
-                <span class="arrow"><img src="/svg/Chevron_Down.svg" alt="arrow"></span>
-            </div>
-            <div class="accordion-content">
-                <div class="content-inner">
-                    <div class="text">
-                        <h3>New Model Development</h3>
-                        <p>
-                        We provide complete engineering and tooling support for new vehicle models,
-                        transforming concepts into fully operational production lines with precision
-                        and efficiency.
-                        </p>
-                    </div>
-                    <div class="image-placeholder"><img src="/images/New Model Development Automotive.jpg" alt=""></div>
-                </div>
-            </div>
-        </div>
-
-        <div class="accordion-item">
-            <div class="accordion-header">
-                International Project Transfers
-                <span class="arrow"><img src="/svg/Chevron_Down.svg" alt="arrow"></span>
-            </div>
-            <div class="accordion-content">
-                <div class="content-inner">
-                    <div class="text">
-                        <h3>International Project Transfers</h3>
-                        <p>
-                        We manage the relocation of manufacturing systems and tooling across countries,
-                        ensuring seamless transitions with minimal downtime and full operational continuity.
-                        </p>
-                    </div>
-                    <div class="image-placeholder"><img src="/images/International Project Transfers.jpg" alt=""></div>
-                </div>
-            </div>
-        </div>
-
+  <section class="section">
+    <h2 class="section-title">1. Precision Tooling & Industrial Mould Design</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Plastic Injection Moulds</h3>
+        <p>We design and manufacture high-performance plastic injection moulds engineered for flawless, high-volume production. Our tooling solutions ensure dimensional accuracy, long life cycles, and consistent part quality.</p>
+      </div>
+      <div class="card">
+        <h3>Rubber & Elastomer Moulding</h3>
+        <p>Our rubber moulding solutions are built for complex geometries and high durability. We specialize in heavy-duty moulds designed to handle extreme pressure and temperature conditions.</p>
+      </div>
+      <div class="card">
+        <h3>Tyre & Bladder Tooling</h3>
+        <p>We deliver high-precision tyre and bladder moulds sourced through a vetted global network. Our solutions ensure optimal curing performance, tread accuracy, and long-term durability.</p>
+      </div>
     </div>
-</div>
+  </section>
 
-<!-- ================= SECTION 3 ================= -->
-<div class="section">
-    <div class="section-title">3. Engineering Support & Agricultural Solutions</div>
-
-    <div class="accordion">
-
-        <div class="accordion-item">
-            <div class="accordion-header">
-                Mould Repair & Optimization
-                <span class="arrow"><img src="/svg/Chevron_Down.svg" alt="arrow"></span>
-            </div>
-            <div class="accordion-content">
-                <div class="content-inner">
-                    <div class="text">
-                        <h3>Mould Repair & Optimization</h3>
-                        <p>
-                        Our expert engineering team delivers rapid repair, correction, and optimization
-                        services for existing moulds, ensuring minimal downtime and maximum performance.
-                        </p>
-                    </div>
-                    <div class="image-placeholder"><img src="/images/Mould Repair & Optimization.jpg" alt=""></div>
-                </div>
-            </div>
-        </div>
-
-        <div class="accordion-item">
-            <div class="accordion-header">
-                Agricultural Machinery Development
-                <span class="arrow"><img src="/svg/Chevron_Down.svg" alt="arrow"></span>
-            </div>
-            <div class="accordion-content">
-                <div class="content-inner">
-                    <div class="text">
-                        <h3>Agricultural Machinery Development</h3>
-                        <p>
-                        We design and develop specialized agricultural machinery tailored to modern farming needs,
-                        ensuring efficiency, durability, and enhanced field performance.
-                        </p>
-                    </div>
-                    <div class="image-placeholder"><img src="/images/Agricultural Machinery Development.jpg" alt=""></div>
-                </div>
-            </div>
-        </div>
-
-        <div class="accordion-item">
-            <div class="accordion-header">
-                Macerators & Spare Parts Supply
-                <span class="arrow"><img src="/svg/Chevron_Down.svg" alt="arrow"></span>
-            </div>
-            <div class="accordion-content">
-                <div class="content-inner">
-                    <div class="text">
-                        <h3>Macerators & Spare Parts Supply</h3>
-                        <p>
-                        We supply high-performance macerators and precision-engineered spare parts,
-                        ensuring smooth operation, reduced blockages, and reliable long-term usage.
-                        </p>
-                    </div>
-                    <div class="image-placeholder"><img src="/images/Macerators & Spare Parts Supply.jpg" alt=""></div>
-                </div>
-            </div>
-        </div>
-
+  <section class="section">
+    <h2 class="section-title">2. Automotive OEM Project Management</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>New Model Development</h3>
+        <p>We provide complete engineering and tooling support for new vehicle models, transforming concepts into fully operational production lines with precision and reliability.</p>
+      </div>
+      <div class="card">
+        <h3>International Project Transfers</h3>
+        <p>We manage the relocation of manufacturing systems and tooling across countries, ensuring seamless transitions with minimal downtime and full operational continuity.</p>
+      </div>
     </div>
-</div>
+  </section>
 
-<!-- ================= SECTION 4 ================= -->
-<div class="section">
-    <div class="section-title">4. Advanced Agricultural Engineering Solutions</div>
-
-    <div class="accordion">
-
-        <div class="accordion-item">
-            <div class="accordion-header">
-                Bespoke Agricultural Machinery Development
-                <span class="arrow">
-                    <img src="/svg/Chevron_Down.svg" alt="arrow">
-                </span>
-            </div>
-            <div class="accordion-content">
-                <div class="content-inner">
-                    <div class="text">
-                        <h3>Bespoke Agricultural Machinery Development</h3>
-                        <p>
-                        We design and develop specialized agricultural machinery tailored to modern farming needs,
-                        ensuring efficiency, durability, and long-term performance in demanding field conditions.
-                        </p>
-                    </div>
-                    <div class="image-placeholder">
-                        <img src="/images/Bespoke Agricultural Machinery Development.jpg" alt="Agricultural Machinery">
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="accordion-item">
-            <div class="accordion-header">
-                High-Performance Macerators & Distributors
-                <span class="arrow">
-                    <img src="/svg/Chevron_Down.svg" alt="arrow">
-                </span>
-            </div>
-            <div class="accordion-content">
-                <div class="content-inner">
-                    <div class="text">
-                        <h3>High-Performance Macerators & Distributors</h3>
-                        <p>
-                        Our tool-steel maceration systems are engineered for smooth material processing,
-                        preventing blockages and ensuring consistent, even distribution across agricultural fields.
-                        </p>
-                    </div>
-                    <div class="image-placeholder">
-                        <img src="/images/High-Performance Macerators & Distributors.jpg" alt="Macerators">
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="accordion-item">
-            <div class="accordion-header">
-                Component & Spare Parts Sourcing
-                <span class="arrow">
-                    <img src="/svg/Chevron_Down.svg" alt="arrow">
-                </span>
-            </div>
-            <div class="accordion-content">
-                <div class="content-inner">
-                    <div class="text">
-                        <h3>Component & Spare Parts Sourcing</h3>
-                        <p>
-                        We supply high-quality, custom-fabricated components globally, manufactured according to
-                        exact client specifications, ensuring reliability and performance.
-                        </p>
-                    </div>
-                    <div class="image-placeholder">
-                        <img src="/images/Component & Spare Parts Sourcing.jpg" alt="Spare Parts">
-                    </div>
-                </div>
-            </div>
-        </div>
-
+  <section class="section">
+    <h2 class="section-title">3. Engineering Support & Agricultural Solutions</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Mould Repair & Optimization</h3>
+        <p>Our expert engineering team delivers rapid repair, correction, and optimization services for existing moulds, ensuring minimal downtime and maximum performance.</p>
+      </div>
+      <div class="card">
+        <h3>Agricultural Machinery Development</h3>
+        <p>We design and develop specialized agricultural machinery tailored to modern farming needs, ensuring efficiency, durability, and enhanced field performance.</p>
+      </div>
+      <div class="card">
+        <h3>Macerators & Spare Parts Supply</h3>
+        <p>We supply high-performance macerators and precision-engineered spare parts, ensuring smooth operation, reduced blockages, and reliable long-term usage.</p>
+      </div>
     </div>
-</div>
+  </section>
 
-    <footer class="main-corporate-footer">
+  <section class="section">
+    <h2 class="section-title">4. Advanced Agricultural Engineering Solutions</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Bespoke Agricultural Machinery Development</h3>
+        <p>We design and develop specialized agricultural machinery tailored to modern farming needs, ensuring efficiency, durability, and long-term performance in demanding field conditions.</p>
+      </div>
+      <div class="card">
+        <h3>High-Performance Macerators & Distributors</h3>
+        <p>Our tool-steel maceration systems are engineered for smooth material processing, preventing blockages and ensuring consistent, even distribution across agricultural fields.</p>
+      </div>
+      <div class="card">
+        <h3>Component & Spare Parts Sourcing</h3>
+        <p>We supply high-quality, custom-fabricated components globally, manufactured according to exact client specifications, ensuring reliability and performance.</p>
+      </div>
+    </div>
+  </section>
+
+      <footer class="main-corporate-footer">
   <div class="footer-grid-container">
     
     <div class="footer-column brand-column">
@@ -1039,11 +209,11 @@ h1 {
           </svg>
         </a>
 
-        <a href="https://wa.me/353894462038" class="social-link-item" aria-label="WhatsApp">
+        <a href="https://wa.me/353894462038/" class="social-link-item" aria-label="WhatsApp">
     <svg xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 509 511.514"><path fill="#fff" d="M434.762 74.334C387.553 26.81 323.245 0 256.236 0h-.768C115.795.001 2.121 113.696 2.121 253.456l.001.015a253.516 253.516 0 0033.942 126.671L0 511.514l134.373-35.269a253.416 253.416 0 00121.052 30.9h.003.053C395.472 507.145 509 393.616 509 253.626c0-67.225-26.742-131.727-74.252-179.237l.014-.055zM255.555 464.453c-37.753 0-74.861-10.22-107.293-29.479l-7.72-4.602-79.741 20.889 21.207-77.726-4.984-7.975c-21.147-33.606-32.415-72.584-32.415-112.308 0-116.371 94.372-210.743 210.741-210.743 56.011 0 109.758 22.307 149.277 61.98a210.93 210.93 0 0161.744 149.095c0 116.44-94.403 210.869-210.844 210.869h.028zm115.583-157.914c-6.363-3.202-37.474-18.472-43.243-20.593-5.769-2.121-10.01-3.202-14.315 3.203-4.305 6.404-16.373 20.593-20.063 24.855-3.69 4.263-7.401 4.815-13.679 1.612-6.278-3.202-26.786-9.883-50.899-31.472a192.748 192.748 0 01-35.411-43.867c-3.712-6.363-.404-9.777 2.82-12.873 3.224-3.096 6.363-7.381 9.48-11.092a41.58 41.58 0 006.357-10.597 11.678 11.678 0 00-.508-11.09c-1.718-3.18-14.444-34.357-19.534-47.06-5.09-12.703-10.37-10.603-14.272-10.901-3.902-.297-7.911-.19-12.089-.19a23.322 23.322 0 00-16.964 7.911c-5.707 6.298-22.1 21.673-22.1 52.849s22.671 61.249 25.852 65.532c3.182 4.284 44.663 68.227 108.288 95.649 15.099 6.489 26.891 10.392 36.053 13.403a87.504 87.504 0 0025.216 3.718c4.905 0 9.82-.416 14.65-1.237 12.174-1.782 37.453-15.291 42.776-30.073s5.303-27.57 3.711-30.093c-1.591-2.524-5.704-4.369-12.088-7.615l-.038.021z"/></svg>
      
   </a>
-        <a href="https://www.linkedin.com/in/tek-max-tools-ba3945418/?isSelfProfile=true" class="social-link-item" aria-label="LinkedIn">
+   <a href="https://www.linkedin.com/in/tek-max-tools-ba3945418/?isSelfProfile=true" class="social-link-item" aria-label="LinkedIn">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
             <rect x="2" y="9" width="4" height="12"></rect>
@@ -1059,198 +229,33 @@ h1 {
     <p>@ 2026 TekMax Tools.All Rights Reserved</p>
   </div>
 </footer>
-<!-- Hamburger Icon -->
-<div class="menu-icon" id="menu-icon">
-    <span></span><span></span><span></span>
-</div>
 
-<!-- The Navigation Panel -->
-<nav class="pill-navbar" id="nav-panel">
-    <a href="/" class="nav-link">Home</a>
-    <a href="/pages/aboutus.html" class="nav-link">About Us</a>
-    <a href="/pages/services.html" class="nav-link">Our Services</a>
-    <a href="/pages/ireland.html" class="nav-link">Ireland</a>
-    <a href="/pages/india.html" class="nav-link">India</a>
-    <a href="/pages/contactus.html" id="nav-contact" class="nav-link">Contact Us</a>
-</nav>
-
-
-<div class="social-container">
-
-  <!-- EXPANDING MENU -->
-  <div class="social-menu" id="socialMenu">
-
-    <!-- INSTAGRAM -->
-    <a href="https://www.instagram.com/tekmaxtools/" class="social-item">
-      <div class="icon-wrapper">
-        <!-- FULL INSTAGRAM SVG -->
-       <svg xmlns="http://www.w3.org/2000/svg" width="102" height="102" viewBox="0 0 102 102" id="instagram">
-  <defs>
-    <radialGradient id="a" cx="6.601" cy="99.766" r="129.502" gradientUnits="userSpaceOnUse">
-      <stop offset=".09" stop-color="#fa8f21"></stop>
-      <stop offset=".78" stop-color="#d82d7e"></stop>
-    </radialGradient>
-    <radialGradient id="b" cx="70.652" cy="96.49" r="113.963" gradientUnits="userSpaceOnUse">
-      <stop offset=".64" stop-color="#8c3aaa" stop-opacity="0"></stop>
-      <stop offset="1" stop-color="#8c3aaa"></stop>
-    </radialGradient>
-  </defs>
-  <path fill="url(#a)" d="M25.865,101.639A34.341,34.341,0,0,1,14.312,99.5a19.329,19.329,0,0,1-7.154-4.653A19.181,19.181,0,0,1,2.5,87.694,34.341,34.341,0,0,1,.364,76.142C.061,69.584,0,67.617,0,51s.067-18.577.361-25.14A34.534,34.534,0,0,1,2.5,14.312,19.4,19.4,0,0,1,7.154,7.154,19.206,19.206,0,0,1,14.309,2.5,34.341,34.341,0,0,1,25.862.361C32.422.061,34.392,0,51,0s18.577.067,25.14.361A34.534,34.534,0,0,1,87.691,2.5a19.254,19.254,0,0,1,7.154,4.653A19.267,19.267,0,0,1,99.5,14.309a34.341,34.341,0,0,1,2.14,11.553c.3,6.563.361,8.528.361,25.14s-.061,18.577-.361,25.14A34.5,34.5,0,0,1,99.5,87.694,20.6,20.6,0,0,1,87.691,99.5a34.342,34.342,0,0,1-11.553,2.14c-6.557.3-8.528.361-25.14.361s-18.577-.058-25.134-.361"></path>
-  <path fill="url(#b)" d="M25.865,101.639A34.341,34.341,0,0,1,14.312,99.5a19.329,19.329,0,0,1-7.154-4.653A19.181,19.181,0,0,1,2.5,87.694,34.341,34.341,0,0,1,.364,76.142C.061,69.584,0,67.617,0,51s.067-18.577.361-25.14A34.534,34.534,0,0,1,2.5,14.312,19.4,19.4,0,0,1,7.154,7.154,19.206,19.206,0,0,1,14.309,2.5,34.341,34.341,0,0,1,25.862.361C32.422.061,34.392,0,51,0s18.577.067,25.14.361A34.534,34.534,0,0,1,87.691,2.5a19.254,19.254,0,0,1,7.154,4.653A19.267,19.267,0,0,1,99.5,14.309a34.341,34.341,0,0,1,2.14,11.553c.3,6.563.361,8.528.361,25.14s-.061,18.577-.361,25.14A34.5,34.5,0,0,1,99.5,87.694,20.6,20.6,0,0,1,87.691,99.5a34.342,34.342,0,0,1-11.553,2.14c-6.557.3-8.528.361-25.14.361s-18.577-.058-25.134-.361"></path>
-  <path fill="#fff" d="M461.114,477.413a12.631,12.631,0,1,1,12.629,12.632,12.631,12.631,0,0,1-12.629-12.632m-6.829,0a19.458,19.458,0,1,0,19.458-19.458,19.457,19.457,0,0,0-19.458,19.458m35.139-20.229a4.547,4.547,0,1,0,4.549-4.545h0a4.549,4.549,0,0,0-4.547,4.545m-30.99,51.074a20.943,20.943,0,0,1-7.037-1.3,12.547,12.547,0,0,1-7.193-7.19,20.923,20.923,0,0,1-1.3-7.037c-.184-3.994-.22-5.194-.22-15.313s.04-11.316.22-15.314a21.082,21.082,0,0,1,1.3-7.037,12.54,12.54,0,0,1,7.193-7.193,20.924,20.924,0,0,1,7.037-1.3c3.994-.184,5.194-.22,15.309-.22s11.316.039,15.314.221a21.082,21.082,0,0,1,7.037,1.3,12.541,12.541,0,0,1,7.193,7.193,20.926,20.926,0,0,1,1.3,7.037c.184,4,.22,5.194.22,15.314s-.037,11.316-.22,15.314a21.023,21.023,0,0,1-1.3,7.037,12.547,12.547,0,0,1-7.193,7.19,20.925,20.925,0,0,1-7.037,1.3c-3.994.184-5.194.22-15.314.22s-11.316-.037-15.309-.22m-.314-68.509a27.786,27.786,0,0,0-9.2,1.76,19.373,19.373,0,0,0-11.083,11.083,27.794,27.794,0,0,0-1.76,9.2c-.187,4.04-.229,5.332-.229,15.623s.043,11.582.229,15.623a27.793,27.793,0,0,0,1.76,9.2,19.374,19.374,0,0,0,11.083,11.083,27.813,27.813,0,0,0,9.2,1.76c4.042.184,5.332.229,15.623.229s11.582-.043,15.623-.229a27.8,27.8,0,0,0,9.2-1.76,19.374,19.374,0,0,0,11.083-11.083,27.716,27.716,0,0,0,1.76-9.2c.184-4.043.226-5.332.226-15.623s-.043-11.582-.226-15.623a27.786,27.786,0,0,0-1.76-9.2,19.379,19.379,0,0,0-11.08-11.083,27.748,27.748,0,0,0-9.2-1.76c-4.041-.185-5.332-.229-15.621-.229s-11.583.043-15.626.229" transform="translate(-422.637 -426.196)"></path>
-</svg>
-      </div>
-    </a>
-
-    <!-- FACEBOOK -->
-    <a href="https://www.facebook.com/profile.php?id=61591171979419" class="social-item">
-      <div class="icon-wrapper">
-       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" id="facebook">
-  <path fill="#1877f2" d="M1024,512C1024,229.23016,794.76978,0,512,0S0,229.23016,0,512c0,255.554,187.231,467.37012,432,505.77777V660H302V512H432V399.2C432,270.87982,508.43854,200,625.38922,200,681.40765,200,740,210,740,210V336H675.43713C611.83508,336,592,375.46667,592,415.95728V512H734L711.3,660H592v357.77777C836.769,979.37012,1024,767.554,1024,512Z"></path>
-  <path fill="#fff" d="M711.3,660,734,512H592V415.95728C592,375.46667,611.83508,336,675.43713,336H740V210s-58.59235-10-114.61078-10C508.43854,200,432,270.87982,432,399.2V512H302V660H432v357.77777a517.39619,517.39619,0,0,0,160,0V660Z"></path>
-</svg>
-      </div>
-    </a>
-
-    <!-- WHATSAPP -->
-    <a href="https://wa.me/353894462038" class="social-item" id="whatsapp">
-      <div class="icon-wrapper">
-        <svg xmlns="http://www.w3.org/2000/svg" width="2489" height="2500" viewBox="0 0 1219.547 1225.016" id="whatsapp">
-  <path fill="#E0E0E0" d="M1041.858 178.02C927.206 63.289 774.753.07 612.325 0 277.617 0 5.232 272.298 5.098 606.991c-.039 106.986 27.915 211.42 81.048 303.476L0 1225.016l321.898-84.406c88.689 48.368 188.547 73.855 290.166 73.896h.258.003c334.654 0 607.08-272.346 607.222-607.023.056-162.208-63.052-314.724-177.689-429.463zm-429.533 933.963h-.197c-90.578-.048-179.402-24.366-256.878-70.339l-18.438-10.93-191.021 50.083 51-186.176-12.013-19.087c-50.525-80.336-77.198-173.175-77.16-268.504.111-278.186 226.507-504.503 504.898-504.503 134.812.056 261.519 52.604 356.814 147.965 95.289 95.36 147.728 222.128 147.688 356.948-.118 278.195-226.522 504.543-504.693 504.543z"></path>
-  <linearGradient id="a" x1="609.77" x2="609.77" y1="1190.114" y2="21.084" gradientUnits="userSpaceOnUse">
-    <stop offset="0" stop-color="#4facfe"></stop>
-    <stop offset="1" stop-color="#007BFF"></stop>
-  </linearGradient>
-  <path fill="#138808" d="M27.875 1190.114l82.211-300.18c-50.719-87.852-77.391-187.523-77.359-289.602.133-319.398 260.078-579.25 579.469-579.25 155.016.07 300.508 60.398 409.898 169.891 109.414 109.492 169.633 255.031 169.57 409.812-.133 319.406-260.094 579.281-579.445 579.281-.023 0 .016 0 0 0h-.258c-96.977-.031-192.266-24.375-276.898-70.5l-307.188 80.548z"></path>
-  <path fill="#FFFFFF" fill-rule="evenodd" d="M462.273 349.294c-11.234-24.977-23.062-25.477-33.75-25.914-8.742-.375-18.75-.352-28.742-.352-10 0-26.25 3.758-39.992 18.766-13.75 15.008-52.5 51.289-52.5 125.078 0 73.797 53.75 145.102 61.242 155.117 7.5 10 103.758 166.266 256.203 226.383 126.695 49.961 152.477 40.023 179.977 37.523s88.734-36.273 101.234-71.297c12.5-35.016 12.5-65.031 8.75-71.305-3.75-6.25-13.75-10-28.75-17.5s-88.734-43.789-102.484-48.789-23.75-7.5-33.75 7.516c-10 15-38.727 48.773-47.477 58.773-8.75 10.023-17.5 11.273-32.5 3.773-15-7.523-63.305-23.344-120.609-74.438-44.586-39.75-74.688-88.844-83.438-103.859-8.75-15-.938-23.125 6.586-30.602 6.734-6.719 15-17.508 22.5-26.266 7.484-8.758 9.984-15.008 14.984-25.008 5-10.016 2.5-18.773-1.25-26.273s-32.898-81.67-46.234-111.326z" clip-rule="evenodd"></path>
-  <path fill="#FFFFFF" d="M1036.898 176.091C923.562 62.677 772.859.185 612.297.114 281.43.114 12.172 269.286 12.039 600.137 12 705.896 39.633 809.13 92.156 900.13L7 1211.067l318.203-83.438c87.672 47.812 186.383 73.008 286.836 73.047h.255.003c330.812 0 600.109-269.219 600.25-600.055.055-160.343-62.328-311.108-175.649-424.53zm-424.601 923.242h-.195c-89.539-.047-177.344-24.086-253.93-69.531l-18.227-10.805-188.828 49.508 50.414-184.039-11.875-18.867c-49.945-79.414-76.312-171.188-76.273-265.422.109-274.992 223.906-498.711 499.102-498.711 133.266.055 258.516 52 352.719 146.266 94.195 94.266 146.031 219.578 145.992 352.852-.118 274.999-223.923 498.749-498.899 498.749z"></path>
-</svg>
-      </div>
-    </a>
-
-    <!-- LINKEDIN -->
-    <a href="https://www.linkedin.com/in/tek-max-tools-ba3945418/?isSelfProfile=true" class="social-item">
-      <div class="icon-wrapper">
-      <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72" id="linkedin">
-  <g id="providers-list" fill="none" fill-rule="evenodd" stroke="none" stroke-width="1">
-    <g id="linkedin">
-      <rect id="Rectangle-2" width="72" height="72" x="0" y="0" fill="#117EB8" rx="4"></rect>
-      <path id="Shape" fill="#FFF" d="M13.139 27.848h9.623V58.81h-9.623V27.848zm4.813-15.391c3.077 0 5.577 2.5 5.577 5.577 0 3.08-2.5 5.581-5.577 5.581a5.58 5.58 0 1 1 0-11.158zm10.846 15.39h9.23v4.231h.128c1.285-2.434 4.424-5 9.105-5 9.744 0 11.544 6.413 11.544 14.75V58.81h-9.617V43.753c0-3.59-.066-8.209-5-8.209-5.007 0-5.776 3.911-5.776 7.95V58.81h-9.615V27.848z"></path>
-    </g>
-  </g>
-</svg>
-      </div>
-    </a>
-
-  </div>
-
-  <!-- MAIN BUTTON -->
-  <button class="social-toggle" id="socialToggle">+</button>
-
-
-
-<script>
-
-/* ACCORDION FUNCTION (ONLY ONE OPEN AT A TIME) */
-const items = document.querySelectorAll(".accordion-item");
-
-items.forEach(item => {
-    const header = item.querySelector(".accordion-header");
-
-    header.addEventListener("click", () => {
-        const isOpen = item.classList.contains("active");
-
-        items.forEach(i => {
-            i.classList.remove("active");
-            i.querySelector(".accordion-content").style.maxHeight = null;
-        });
-
-        if (!isOpen) {
-            item.classList.add("active");
-            const content = item.querySelector(".accordion-content");
-            content.style.maxHeight = content.scrollHeight + "px";
-        }
-    });
-});
-
-document.addEventListener("DOMContentLoaded", function () {
-    // 1. Find out the name of the file the browser is looking at right now
-    const currentPath = window.location.pathname;
-
-    // 2. Grab all the navigation buttons
-    const navLinks = document.querySelectorAll(".nav-link");
-
-    // 3. Remove any accidental highlight first
-    navLinks.forEach(link => link.classList.remove("active"));
-
-    // 4. Match the current page path with the button target path
-    let matched = false;
-    navLinks.forEach(link => {
-      const linkHref = link.getAttribute("href");
-      
-      // Check if the current URL path contains the file name of the button link
-      if (linkHref && currentPath.includes(linkHref) && linkHref !== "index.html" && !linkHref.startsWith("#")) {
-        link.classList.add("active");
-        matched = true;
-      }
-    });
-
-    // 5. Default Safeguard: If we are on the home page or index.html, highlight 'Home'
-    if (!matched) {
-      const homeLink = document.getElementById("nav-home");
-      if (homeLink) {
-        homeLink.classList.add("active");
-      }
-    }
-  });
-
-
-  document.addEventListener("DOMContentLoaded", function () {
-    // --- 1. NAVIGATION HIGHLIGHT LOGIC ---
-    const currentPath = window.location.pathname;
-    const navLinks = document.querySelectorAll(".nav-link");
-
-    navLinks.forEach(link => {
-        link.classList.remove("active");
-        const linkHref = link.getAttribute("href");
-        
-        // Match logic: If current path ends with the href (or is home)
-        if (linkHref && (currentPath.endsWith(linkHref) || (currentPath === "/" && linkHref === "/index.html"))) {
-            link.classList.add("active");
-        }
-    });
-  });
-
-
-   // --- 2. MOBILE MENU TOGGLE LOGIC ---
-    const menuIcon = document.getElementById('menu-icon');
-    const navPanel = document.getElementById('nav-panel');
-
-    if (menuIcon && navPanel) {
-        menuIcon.addEventListener('click', () => {
-            navPanel.classList.toggle('active');
-        });
-
-        // Close menu when clicking a link
-        document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', () => {
-                navPanel.classList.remove('active');
-            });
-        });
+  <script>
+    const toggle = document.querySelector('.nav-toggle');
+    const links = document.querySelector('.nav-links');
+    if (toggle && links) {
+      toggle.addEventListener('click', () => links.classList.toggle('open'));
     }
 
+    // Auto-Highlight Cycle
+    const cards = document.querySelectorAll('.card');
+    let current = 0;
+    let paused = false;
 
-    
-   const toggleBtn = document.getElementById("socialToggle");
-const menu = document.getElementById("socialMenu");
+    function highlightNext() {
+      if (paused || cards.length === 0) return;
+      cards.forEach(c => c.classList.remove('highlight'));
+      cards[current].classList.add('highlight');
+      current = (current + 1) % cards.length;
+    }
 
-toggleBtn.addEventListener("click", () => {
-  toggleBtn.classList.toggle("active");
-  menu.classList.toggle("active");
-});
+    setInterval(highlightNext, 2500);
+    highlightNext();
 
-
-</script>
-
+    cards.forEach(card => {
+      card.addEventListener('mouseenter', () => paused = true);
+      card.addEventListener('mouseleave', () => paused = false);
+    });
+  </script>
 </body>
 </html>
